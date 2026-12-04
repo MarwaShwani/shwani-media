@@ -1,20 +1,7 @@
-"""Post 43: reel «من أعمالنا: فيلم هوية المنار», on the charcoal of row 15, built like reel 11 (the SHWANI film).
-The AlManar scenes are AI-made (label on); shown as our work only (Marwa, 14 Nov). Voice: Bodi, as reel 11.
-
-Notes kept from reel 11:
-
-The 16:9 brand film (brand/film.py) re-cut for a phone: 1080x1920, every mockup shown whole and large,
-on the row-4 terracotta with charcoal text. Reel rules (SHWANI-COMPANY-project.md):
-- the question is on screen from the first frame, the first movement within half a second,
-  then a fast «فكّر قليلاً» clock (a tick every 0.2 s, Marwa 28 Oct) for as long as the voice asks the
-  question naturally and at ease (Marwa, 28 Oct, 4:12: the opening fits the voice, no 2-second cap),
-  and the answer «في كل مكان.» opens the photos;
-- the photos come in groups, and each group's line is what the voice-over says at that moment;
-- the end card is worth saving (the first three pieces a company needs) and asks to send it on;
-- sounds: paper sliding for each photo, a soft whoosh between scenes, no chimes;
-- no price, no storefront photo; content between y=260 and y=1480.
-On terracotta the terracotta link of the logo would vanish, so the logo is one-colour charcoal (as in post 10),
-or full colour on a charcoal card.
+"""Post 43: reel «خدمة جديدة: موقع بورتفوليو», on the charcoal of row 15, built like reel 11 (the SHWANI film).
+Replaces the AlManar film (Marwa, 4 Dec: no more AlManar posts; new service: portfolio websites).
+The screens are SHWANI's own portfolio site on a phone (assets/portfolio/, 390x844 screenshots); its scenes are
+AI-made, so the AI label stays on. Voice: Bodi, as reel 11. No price; content between y=260 and y=1480.
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,18 +11,18 @@ from reel import *  # noqa: F401,F403
 from rounded import lockup  # noqa: E402
 from PIL import Image
 
-MOCKS = os.path.join(DESIGN, "assets", "almanar")
+MOCKS = os.path.join(DESIGN, "assets", "portfolio")
 R = Reel(bg=DK, fg=CH, acc=MU)
-SERIES = "من أعمالنا"
-ICON_SET = ["star", "bag", "pen", "doc", "mail", "square"]
+SERIES = "خدمة جديدة"
+ICON_SET = ["star", "pen", "doc", "mail", "square", "clip"]
 PHOTO_D = 2.0                       # seconds per photo
 
 # groups: (line on screen = what the voice says, [(mockup, label)])
 GROUPS = [
-    ("في الشارع", [("03_storefront", "الواجهة"), ("04_wall", "خلف الكاونتر")]),
-    ("في يد الزبون", [("05_cards", "بطاقة العمل"), ("06_bags", "الأكياس"), ("07_receipt", "دفتر الفواتير")]),
-    ("في الأوراق", [("08_stationery", "الأوراق وشهادة الأصالة")]),
-    ("وفي الهدية نفسها", [("09_packaging", "العلبة والكيس المخملي"), ("10_giftbox", "علبة الهدية"), ("11_ring", "الخاتم")]),
+    ("من أنت", [("g000", "الصفحة الأولى"), ("g011", "ما تؤمن به")]),
+    ("ماذا صنعت", [("g052", "أعمالك"), ("g029", "كل عمل بقصته")]),
+    ("ماذا تقدّم", [("g032", "خدماتك")]),
+    ("وكيف يصلون إليك", [("g066", "التواصل")]),
 ]
 N_PHOTOS = sum(len(g[1]) for g in GROUPS)
 INTRO = load_intro(HERE, 2.0)       # the opening, question to first photo: as long as the voice needs
@@ -59,14 +46,14 @@ def _group_starts():
 # The opening is sized to the question as spoken (vo.py writes "intro"), so the question is never rushed.
 _G = _group_starts()
 VO_PLAN = [
-    (0.0, "محلُّ مجوهراتٍ جديد. أين يرى الزبونُ اسمَه؟", None),
-    (T2, "في كلِّ مكان.", None),
-    (_G[0], "في الشارع،", None),
-    (_G[1], "في يدِ الزبون،", None),
-    (_G[2], "في الأوراق،", None),
-    (_G[3], "وفي الهديةِ نفسِها.", None),
-    (T3, "أولُ ثلاثِ قطعٍ لمحلِّك: الشعار، والواجهة، والكيس.", None),
-    (T3 + SAVE_AT, "احفظْه قبل أن تفتحَ محلَّك، وأرسلْه لصاحبِ محلٍّ جديد.", T3 + SAVE_AT - .05),
+    (0.0, "أعمالُك متفرّقةٌ بين الصورِ والملفّات. أين يراها زبونُك؟", None),
+    (T2, "في رابطٍ واحد.", None),
+    (_G[0], "من أنت،", None),
+    (_G[1], "ماذا صنعت،", None),
+    (_G[2], "ماذا تقدّم،", None),
+    (_G[3], "وكيفَ يصلونَ إليك.", None),
+    (T3, "موقعُ بورتفوليو: أعمالُك، وخدماتُك، وطريقُ التواصلِ معك.", None),
+    (T3 + SAVE_AT, "احفظْه، وأرسلْه لمن يعرضُ أعمالَه.", T3 + SAVE_AT - .05),
 ]
 VO = load_vo(HERE)
 if VO:
@@ -80,11 +67,11 @@ def mono(width, color=CH):
 
 
 def small(name, w=1100):
-    """A web-sized copy of the mockup next to the reel (the full 2528 px files are slow to paint per frame)."""
+    """A web-sized copy of the screenshot next to the reel."""
     os.makedirs(os.path.join(HERE, "img"), exist_ok=True)
     out = os.path.join(HERE, "img", name + ".jpg")
     if not os.path.exists(out):
-        im = Image.open(os.path.join(MOCKS, name + ".jpg")).convert("RGB")
+        im = Image.open(os.path.join(MOCKS, name + ".png")).convert("RGB")
         im.thumbnail((w, w), Image.LANCZOS)
         im.save(out, quality=90)
     with Image.open(out) as im:
@@ -100,12 +87,12 @@ def chrome():
 
 # ---------------- scene 1: the question, the logo, think ----------------
 def scene1():
-    lp, _ = small("01_logo")
-    card = (f'<div style="border-radius:44px;overflow:hidden;height:620px;background:url(\'file://{lp}\') center 45%/cover;'
-            f'box-shadow:0 30px 70px rgba(0,0,0,.4)"></div>')
+    lp, _ = small("g000")
+    card = (f'<div style="margin:0 auto;width:330px;height:690px;border-radius:52px;background:#111;padding:14px;box-shadow:0 30px 70px rgba(0,0,0,.4)">'
+            f'<div style="width:100%;height:100%;border-radius:40px;background:url(\'file://{lp}\') center top/cover"></div></div>')
     body = (
-        R.txt(None, "محل مجوهرات جديد.<br>أين يرى الزبون اسمه؟", 340, 80)
-        + R.el(0, card, "zoom", d=.5, style="position:absolute;left:150px;top:600px;width:780px")
+        R.txt(None, "أعمالك متفرّقة.<br>أين يراها زبونك؟", 340, 80)
+        + R.el(0, card, "zoom", d=.5, style="position:absolute;left:150px;top:560px;width:780px")
         + R.think(.2, INTRO - .8, top=1290, ring=MU, card="rgba(242,233,216,.07)", edge="rgba(242,233,216,.24)", track="rgba(242,233,216,.2)")
     )
     return R.scene(0, T2, body, leave="sOutUp")
@@ -114,7 +101,7 @@ def scene1():
 # ---------------- scene 2: the photos, group by group ----------------
 def scene2():
     t = T2 + .2
-    body = R.txt(T2, "في كل مكان.", 318, 64, kind="pop", d=.5, out=T2 + ANSWER_D - .3)
+    body = R.txt(T2, "في رابط واحد.", 318, 64, kind="pop", d=.5, out=T2 + ANSWER_D - .3)
     box_w, box_h, box_top = 1000, 880, 430
     for gi, (line, items) in enumerate(GROUPS):
         g0, g1 = t, t + len(items) * PHOTO_D
@@ -129,7 +116,7 @@ def scene2():
             x, y = (1080 - pw) // 2, box_top + (box_h - ph) // 2
             kb = f"kb{R.uid()}"
             R.kf.append(f"@keyframes {kb}{{from{{transform:scale(1)}}to{{transform:scale(1.07)}}}}")
-            photo = (f'<div style="width:{pw}px;height:{ph}px;border-radius:30px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4)">'
+            photo = (f'<div style="width:{pw}px;height:{ph}px;border-radius:48px;overflow:hidden;border:14px solid #111;box-shadow:0 30px 70px rgba(0,0,0,.4)">'
                      f'<img src="file://{path}" style="display:block;width:100%;height:100%;object-fit:cover;'
                      f'{anims(an(kb, t, PHOTO_D + .6, "linear", "both"))}"></div>')
             tag = (f'<div style="position:absolute;left:0;right:0;top:{ph + 26}px;display:flex;justify-content:center">'
@@ -145,24 +132,25 @@ def scene2():
 # ---------------- scene 3: save and send ----------------
 def scene3():
     t0 = T3
-    html = R.endcard(t0, "أول 3 قطع لمحلّك:", ["الشعار", "الواجهة", "الكيس"],
-                     "أرسله لصاحب محل جديد", card_bg="#2C2D34", card_fg=CH, tick_bg=MU, tick_fg=DK, send_bg=MU, send_fg=DK,
+    html = R.endcard(t0, "موقع بورتفوليو فيه:", ["أعمالك", "خدماتك", "طريق التواصل"],
+                     "أرسله لمن يعرض أعماله", card_bg="#2C2D34", card_fg=CH, tick_bg=MU, tick_fg=DK, send_bg=MU, send_fg=DK,
                      logo_color=CH, edge="rgba(242,233,216,.12)")
-    return R.scene(t0, None, html + R.txt(t0 + SAVE_AT, "احفظه قبل أن تفتح محلّك.", 900, 44, weight=600, kind="fade")
-                   + R.txt(t0 + SAVE_AT + .4, "المشاهد مولّدة بالذكاء الاصطناعي.", 990, 36, weight=500, kind="fade"))
+    return R.scene(t0, None, html + R.txt(t0 + SAVE_AT, "اكتب «بورتفوليو» ونرسل لك التفاصيل.", 900, 44, weight=600, kind="fade")
+                   + R.txt(t0 + SAVE_AT + .4, "الصور من موقع أعمالنا، ومشاهده مولّدة بالذكاء الاصطناعي.", 990, 36, weight=500, kind="fade"))
 
 
 def cover():
-    path, (w, h) = small("06_bags")
+    path, (w, h) = small("g000")
     chip = (f'<span style="padding:14px 34px;border-radius:44px;border:3px solid {CH};font-size:34px;font-weight:600">{SERIES}</span>')
-    photo = (f'<div class="ab" style="left:90px;top:420px;width:900px;height:640px;border-radius:34px;overflow:hidden;'
-             f'box-shadow:0 30px 70px rgba(32,33,38,.3);background:url(\'file://{path}\') center/cover"></div>')
+    photo = (f'<div class="ab" style="left:375px;top:400px;width:330px;height:680px;border-radius:52px;background:#111;padding:14px;'
+             f'box-shadow:0 30px 70px rgba(0,0,0,.4)"><div style="width:100%;height:100%;border-radius:40px;'
+             f'background:url(\'file://{path}\') center top/cover"></div></div>')
     body = (
         R.touches(ICON_SET, opacity=.1, seed=5)
         + f'<div class="ab" style="right:90px;top:310px">{chip}</div>'
         + photo
-        + f'<div class="ab" style="right:90px;left:90px;top:1110px;font-size:96px;font-weight:800;line-height:1.22">فيلم «المنار»</div>'
-        + f'<div class="ab" style="right:90px;left:90px;top:1265px;font-size:44px;font-weight:600;line-height:1.6">هوية محل مجوهرات، قطعة قطعة.</div>'
+        + f'<div class="ab" style="right:90px;left:90px;top:1110px;font-size:96px;font-weight:800;line-height:1.22">موقع بورتفوليو</div>'
+        + f'<div class="ab" style="right:90px;left:90px;top:1265px;font-size:44px;font-weight:600;line-height:1.6">أعمالك كلها في رابط واحد.</div>'
         + f'<div class="ab" style="left:90px;top:1510px">{lockup_svg(300, CH)}</div>'
     )
     return R.still_page(body)
