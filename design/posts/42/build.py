@@ -16,6 +16,6 @@ chips = ('<div class="z" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:
          + '</div>')
 SLIDES = [R.single("ملازمنا المبسطة", fan + chips, "ملازم كل المواد<br>جاهزة",
                    "الثالث المهني، فرع صيانة الحاسوب، ومع كل ملزمة الأسئلة الوزارية.",
-                   ask="اكتب اسم المادة في التعليقات، ونرسلها لك في الرسائل.", gap=26, title_size=68)]
+                   ask="اكتب اسم المادة في التعليقات، ونرسلها لك مجاناً.", gap=26, title_size=68)]
 if __name__ == "__main__":
     build(HERE, SLIDES)
