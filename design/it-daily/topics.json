@@ -1,0 +1,65 @@
+{
+ "note": "Daily IT posts (Marwa, 4 Dec 2026). One entry per post; never repeat a topic. Rows: 3 posts per colour; next row continues from the last entry's row.",
+ "rows_order": [
+  "charcoal",
+  "slate",
+  "teal",
+  "milky",
+  "sage",
+  "terra"
+ ],
+ "posts": [
+  {
+   "date": "2026-12-06",
+   "topic": "التحقق بخطوتين وحماية الحسابات",
+   "folder": "2026-12-06-it-1-2fa",
+   "time": "10:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-06",
+   "topic": "الرسائل والروابط المزيفة (التصيّد)",
+   "folder": "2026-12-06-it-2-fake-links",
+   "time": "14:30",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-06",
+   "topic": "النسخ الاحتياطي بقاعدة 3-2-1",
+   "folder": "2026-12-06-it-3-backup-321",
+   "time": "17:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-06",
+   "topic": "بطء الحاسوب: 5 خطوات في Windows",
+   "folder": "2026-12-06-it-4-slow-pc",
+   "time": "19:00",
+   "row": "slate"
+  },
+  {
+   "date": "2026-12-06",
+   "topic": "ضعف الواي فاي ومكان الراوتر",
+   "folder": "2026-12-06-it-5-wifi",
+   "time": "23:00",
+   "row": "slate"
+  }
+ ],
+ "stories": [
+  {
+   "date": "2026-12-06",
+   "time": "11:00",
+   "q": "مفعّل التحقق بخطوتين على حسابك؟"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "16:00",
+   "q": "إجتك رسالة تگلك «حسابك راح ينقفل»؟"
+  },
+  {
+   "date": "2026-12-06",
+   "time": "20:00",
+   "q": "حاسبتك بطيئة؟ شوكت آخر مرة سويتلها ريستارت؟"
+  }
+ ]
+}
