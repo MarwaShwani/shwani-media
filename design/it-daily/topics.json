@@ -1,5 +1,5 @@
 {
- "note": "Daily IT posts (Marwa, 4 Dec 2026). One entry per post; never repeat a topic. Rows: 3 posts per colour; next row continues from the last entry's row.",
+ "note": "Daily IT posts (Marwa, 4 Dec 2026). One entry per post; never repeat a topic. GRID RULE (Marwa, 7 Dec): every 3 consecutive FEED posts on Instagram (IT posts + weekly posts 30-57 + reels, NOT stories) share one background colour. See 'grid'.",
  "rows_order": [
   "charcoal",
   "slate",
@@ -76,43 +76,43 @@
    "date": "2026-12-07",
    "topic": "شبكة الضيوف في الراوتر للمحلات",
    "folder": "2026-12-07-it-5-guest-wifi",
-   "time": "23:00",
-   "row": "milky"
-  },
-  {
-   "date": "2026-12-08",
-   "topic": "علامات الفيروس وأول 4 خطوات",
-   "folder": "2026-12-08-it-1-virus-signs",
-   "time": "10:00",
-   "row": "milky"
-  },
-  {
-   "date": "2026-12-08",
-   "topic": "الفلاشة والقرص الخارجي: 4 عادات",
-   "folder": "2026-12-08-it-2-flash-drive",
-   "time": "14:30",
-   "row": "milky"
+   "time": "21:00",
+   "row": "teal"
   },
   {
    "date": "2026-12-08",
    "topic": "مشاركة الملفات السحابية بأمان",
    "folder": "2026-12-08-it-3-cloud-sharing",
-   "time": "17:00",
+   "time": "10:00",
    "row": "sage"
   },
   {
    "date": "2026-12-08",
    "topic": "واي فاي المقاهي والأماكن العامة",
    "folder": "2026-12-08-it-4-public-wifi",
-   "time": "19:00",
+   "time": "12:30",
    "row": "sage"
+  },
+  {
+   "date": "2026-12-08",
+   "topic": "علامات الفيروس وأول 4 خطوات",
+   "folder": "2026-12-08-it-1-virus-signs",
+   "time": "14:30",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-08",
+   "topic": "الفلاشة والقرص الخارجي: 4 عادات",
+   "folder": "2026-12-08-it-2-flash-drive",
+   "time": "17:00",
+   "row": "milky"
   },
   {
    "date": "2026-12-08",
    "topic": "ارتفاع حرارة اللابتوب",
    "folder": "2026-12-08-it-5-laptop-heat",
-   "time": "23:00",
-   "row": "sage"
+   "time": "19:00",
+   "row": "milky"
   }
  ],
  "stories": [
@@ -149,17 +149,180 @@
   {
    "date": "2026-12-08",
    "time": "11:00",
-   "q": "يطلعلك إعلان «جهازك مصاب»؟ شنو تسوي؟"
+   "q": "تشارك ملفاتك بالرابط؟ شلون؟"
   },
   {
    "date": "2026-12-08",
    "time": "16:00",
-   "q": "تشارك ملفاتك بالرابط؟ شلون؟"
+   "q": "يطلعلك إعلان «جهازك مصاب»؟ شنو تسوي؟"
   },
   {
    "date": "2026-12-08",
    "time": "20:00",
    "q": "لابتوبك يسخن؟ وين تحطه؟"
   }
- ]
+ ],
+ "grid": {
+  "rule": "Count ALL Instagram feed posts in publish order (IT + weekly + reels; stories excluded). Index 1 = oldest. Rows are indexes 3k+1..3k+3 and each row is ONE colour. Before scheduling a day: list that day's weekly posts (fixed colour, time may move within the day) and the open row; give IT posts the colour that completes the open row, then whole rows of 3; move times (IT slots or weekly slots) so the 3 posts of a row are consecutive. Avoid the same colour in two rows in a row when possible. Update 'feed' after scheduling.",
+  "published_before_2026-12-06": 29,
+  "feed": [
+   [
+    "2026-12-06 10:00",
+    "IT 2fa",
+    "charcoal",
+    30
+   ],
+   [
+    "2026-12-06 12:30",
+    "W30 portfolio",
+    "terra",
+    31
+   ],
+   [
+    "2026-12-06 14:30",
+    "IT fake links",
+    "charcoal",
+    32
+   ],
+   [
+    "2026-12-06 17:00",
+    "IT backup",
+    "charcoal",
+    33
+   ],
+   [
+    "2026-12-06 19:00",
+    "IT slow pc",
+    "slate",
+    34
+   ],
+   [
+    "2026-12-06 21:00",
+    "W31 reel",
+    "sage",
+    35
+   ],
+   [
+    "2026-12-06 23:00",
+    "IT wifi",
+    "slate",
+    36
+   ],
+   [
+    "2026-12-07 10:00",
+    "IT password",
+    "slate",
+    37
+   ],
+   [
+    "2026-12-07 12:30",
+    "W32 grammar",
+    "sage",
+    38
+   ],
+   [
+    "2026-12-07 14:30",
+    "IT printer",
+    "teal",
+    39
+   ],
+   [
+    "2026-12-07 17:00",
+    "IT windows update",
+    "teal",
+    40
+   ],
+   [
+    "2026-12-07 19:00",
+    "IT phone storage",
+    "teal",
+    41
+   ],
+   [
+    "2026-12-07 21:00",
+    "IT guest wifi",
+    "teal",
+    42
+   ],
+   [
+    "2026-12-07 23:00",
+    "W33 computer booklet",
+    "sage",
+    43
+   ],
+   [
+    "2026-12-08 10:00",
+    "IT cloud sharing",
+    "sage",
+    44
+   ],
+   [
+    "2026-12-08 12:30",
+    "IT public wifi",
+    "sage",
+    45
+   ],
+   [
+    "2026-12-08 14:30",
+    "IT virus",
+    "milky",
+    46
+   ],
+   [
+    "2026-12-08 17:00",
+    "IT flash drive",
+    "milky",
+    47
+   ],
+   [
+    "2026-12-08 19:00",
+    "IT laptop heat",
+    "milky",
+    48
+   ],
+   [
+    "2026-12-08 21:00",
+    "W34 reel cv-in-a-minute-3",
+    "slate",
+    49
+   ],
+   [
+    "2026-12-08 23:00",
+    "W35 cv-check",
+    "slate",
+    50
+   ],
+   [
+    "2026-12-09 10:00",
+    "W36 which-cv",
+    "slate",
+    51
+   ]
+  ],
+  "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
+  "weekly_colours_still_scheduled": {
+   "W37 2026-12-09 21:00": "milky",
+   "W38 2026-12-10 12:30": "milky",
+   "W39 2026-12-10 21:00": "milky",
+   "W40 2026-12-11 12:30": "teal",
+   "W41 2026-12-11 21:00": "teal",
+   "W42 2026-12-12 12:30": "teal",
+   "W43 2026-12-12 21:00 reel": "charcoal",
+   "W44 2026-12-13 12:30": "charcoal",
+   "W45 2026-12-13 21:00": "charcoal",
+   "W46 2026-12-14 12:30": "sage",
+   "W47 2026-12-14 21:00": "sage",
+   "W48 2026-12-15 12:30": "sage",
+   "W49 2026-12-15 21:00": "slate",
+   "W50 2026-12-16 12:30": "slate",
+   "W51 2026-12-16 21:00": "slate",
+   "W52 2026-12-17 12:30": "milky",
+   "W53 2026-12-17 21:00": "milky",
+   "W54 2026-12-18 12:30": "milky",
+   "W55 2026-12-18 21:00": "terra",
+   "W56 2026-12-19 12:30": "terra",
+   "W57 2026-12-19 21:00": "terra"
+  },
+  "next": "Index 52 opens a new row on 2026-12-09. Plan for 9 Dec: IT at 12:30, 14:30, 17:00 one colour (not slate/milky, e.g. terra or charcoal); then 19:00 IT milky, 21:00 W37 milky, 23:00 IT milky. Then 10 Dec opens a new row with W38 (milky) unless moved."
+ }
 }

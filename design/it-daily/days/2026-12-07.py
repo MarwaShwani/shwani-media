@@ -175,7 +175,8 @@ C4 = dict(text="""هاتفك يقول «الذاكرة ممتلئة»؟ 4 خطو
                "كي لا يمتلئ ثانية", "كيف نتعامل معها في SHWANI COMPANY"])
 
 # ---------------------------------------------------------------- 5. guest Wi-Fi (single image)
-R = row("milky")
+# Recoloured milky -> teal (7 Dec, Marwa: each row of 3 consecutive feed posts one colour; moved to 21:00 to close the teal row).
+R = row("teal")
 P5 = [
     R.single(S, tips(R, ["فعّل «شبكة الضيوف» من لوحة الراوتر. عنوان اللوحة وبيانات الدخول غالباً على ملصق خلف الجهاز.",
                          "أعطها اسماً وكلمة سر غير شبكتك الأساسية.",

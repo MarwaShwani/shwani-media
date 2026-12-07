@@ -161,7 +161,8 @@ C4 = dict(text="""واي فاي المقهى والمول: 4 قواعد قبل �
                "القاعدة 4: انسَ الشبكة", "كيف نتعامل معها في SHWANI COMPANY"])
 
 # ---------------------------------------------------------------- 5. laptop heat (single image)
-R = row("sage")
+# Recoloured sage -> milky (7 Dec, Marwa: each row of 3 consecutive feed posts one colour; posted 19:00 after virus + flash).
+R = row("milky")
 P5 = [
     R.single(S, tips(R, ["ضعه على سطح صلب مستوٍ، لا على السرير أو الوسادة، فهذه تسدّ فتحات الهواء.",
                          "افتح إدارة المهام (Ctrl + Shift + Esc) وأغلق البرنامج الذي يستهلك المعالج بلا حاجة.",
