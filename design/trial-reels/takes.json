@@ -1,0 +1,203 @@
+{
+ "voice": "ElevenLabs eleven_v3, Muammal al-Abbas - Confident (27t8HdkwF7812XrcB2Ua), Iraqi",
+ "flow": "https://elevenlabs.io/app/flows/kfi5xpIoNpDt1wwtt8Xq",
+ "r1": {
+  "url": "https://elevenlabsusercontent.com/database/workspace/b7b13378f0744623ac5e9db01da6e020/content_generation/JuDSggX0hZA3wUNsbCeP/Obpb0ma1A0okGNtU0dMk/content.mp3?Expires=1796684400&KeyName=assets-cdn-key-1&Signature=ODd6XzBV3kWrKiboBcaQzdjQRWA=",
+  "sent": [
+   [
+    0.2,
+    2.96
+   ],
+   [
+    3.307,
+    4.24
+   ],
+   [
+    4.62,
+    8.24
+   ],
+   [
+    8.52,
+    11.84
+   ],
+   [
+    12.08,
+    15.12
+   ],
+   [
+    15.387,
+    20.8
+   ],
+   [
+    21.08,
+    23.52
+   ],
+   [
+    23.733,
+    27.28
+   ]
+  ]
+ },
+ "r2": {
+  "url": "ppYToJ2UVUbRGbjgkGV4/zpWbMAXRRCU7Kt8JprqL",
+  "sent": [
+   [
+    0,
+    3.68
+   ],
+   [
+    3.787,
+    6.24
+   ],
+   [
+    6.84,
+    10.72
+   ],
+   [
+    11.14,
+    15.24
+   ],
+   [
+    15.42,
+    19.44
+   ],
+   [
+    20.04,
+    24.12
+   ],
+   [
+    24.36,
+    30.96
+   ],
+   [
+    31.4,
+    34.48
+   ]
+  ],
+  "v1": {
+   "url": "https://elevenlabsusercontent.com/database/workspace/b7b13378f0744623ac5e9db01da6e020/content_generation/9XqhL3ZSLiyn8Ijzfrsm/lWogfzSS8iYqxX2zUTvd/content.mp3?Expires=1796684400&KeyName=assets-cdn-key-1&Signature=Ot1OZg4SfJp3mIjTY9BtgjBKfOE=",
+   "sent": [
+    [
+     0.284,
+     4.0
+    ],
+    [
+     4.16,
+     6.56
+    ],
+    [
+     7.2,
+     11.12
+    ],
+    [
+     11.733,
+     16.4
+    ],
+    [
+     17.104,
+     20.72
+    ],
+    [
+     21.44,
+     26.56
+    ],
+    [
+     27.307,
+     34.4
+    ],
+    [
+     35.013,
+     38.64
+    ]
+   ]
+  },
+  "marks": [
+   26.12,
+   26.84,
+   27.56,
+   28.24,
+   28.96
+  ]
+ },
+ "r3": {
+  "url": "nfag8Xhhrc3gE043uTxY/1NypdX0SLzMPM43M7LZ7",
+  "sent": [
+   [
+    0.23,
+    4.08
+   ],
+   [
+    4.693,
+    7.12
+   ],
+   [
+    7.72,
+    11.76
+   ],
+   [
+    12.34,
+    16.0
+   ],
+   [
+    16.6,
+    19.68
+   ],
+   [
+    20.04,
+    22.88
+   ],
+   [
+    23.7,
+    30.84
+   ],
+   [
+    31.22,
+    34.56
+   ]
+  ],
+  "v1": {
+   "url": "https://elevenlabsusercontent.com/database/workspace/b7b13378f0744623ac5e9db01da6e020/content_generation/Vo76G3ki6M8OABNWM5Y9/WSyaKCWRrYy3DdZZ6xHY/content.mp3?Expires=1796684400&KeyName=assets-cdn-key-1&Signature=S36UtgEe-4Bxc2gKfvfkR399LLg=",
+   "sent": [
+    [
+     0.216,
+     4.24
+    ],
+    [
+     4.4,
+     6.56
+    ],
+    [
+     6.933,
+     11.6
+    ],
+    [
+     11.733,
+     15.68
+    ],
+    [
+     16.0,
+     19.2
+    ],
+    [
+     19.493,
+     22.4
+    ],
+    [
+     22.773,
+     29.68
+    ],
+    [
+     30.053,
+     33.28
+    ]
+   ]
+  },
+  "marks": [
+   25.9,
+   26.52,
+   27.24,
+   28.36
+  ]
+ },
+ "voice_r2_r3": "ElevenLabs eleven_v3, Abdullah - Iraqi (rSKNB0yPWfh7lgq3ExGr). Marwa, 8 Dec: use these; the Al-Bazzaz takes are dropped; dialect to be worked on later."
+}
