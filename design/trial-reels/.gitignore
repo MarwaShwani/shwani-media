@@ -1,0 +1,5 @@
+# render outputs (videos are in the project files, reels-trial-dec/)
+*.log
+r1/
+r2/
+r3/
