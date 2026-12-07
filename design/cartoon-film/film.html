@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/alexandria/500.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/alexandria/700.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/alexandria/800.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/lalezar/400.css">
+<style>
+html,body{margin:0;background:transparent}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Alexandria',sans-serif}
+svg#world{position:absolute;inset:0}
+#ui{position:absolute;inset:0}
+/* layer switching: body.only-X shows just that layer */
+body.only-bg #L-ali,body.only-bg #L-zai,body.only-bg #L-fx,body.only-bg #ui{visibility:hidden}
+body.only-ali #L-bg,body.only-ali #L-zai,body.only-ali #L-fx,body.only-ali #ui{visibility:hidden}
+body.only-zai #L-bg,body.only-zai #L-ali,body.only-zai #L-fx,body.only-zai #ui{visibility:hidden}
+body.only-fx #L-bg,body.only-fx #L-ali,body.only-fx #L-zai,body.only-fx #ui{visibility:hidden}
+body.only-ui #L-bg,body.only-ui #L-ali,body.only-ui #L-zai,body.only-ui #L-fx{visibility:hidden}
+.ol{stroke:#2a2230;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+#pill{position:absolute;top:268px;left:50%;transform:translateX(-50%);background:#1f2333;color:#fff;
+  border-radius:60px;padding:16px 40px;font-size:38px;font-weight:700;white-space:nowrap;
+  box-shadow:0 8px 0 #0d0f17;border:4px solid #2a2230}
+#pill .n{color:#ffd166}
+#dots{position:absolute;top:372px;left:50%;transform:translateX(-50%);display:flex;gap:10px;direction:rtl}
+#dots i{display:block;width:44px;height:10px;border-radius:6px;background:#ffffff70;border:2px solid #2a2230}
+#dots i.on{background:#ffd166}
+#card{position:absolute;left:70px;right:70px;top:390px;height:312px;background:#1f2333;border-radius:34px;
+  border:5px solid #2a2230;box-shadow:0 10px 0 #0d0f17;color:#fff;padding:26px 34px;box-sizing:border-box;overflow:hidden}
+#bubble{position:absolute;background:#fff;border:6px solid #2a2230;border-radius:40px;padding:26px 34px 24px;
+  font-size:44px;font-weight:700;line-height:1.5;color:#2a2230;box-sizing:border-box;max-width:940px;box-shadow:0 8px 0 #2a223040}
+#bubble .who{position:absolute;top:-30px;right:34px;font-size:30px;font-weight:800;color:#fff;padding:6px 22px;border-radius:30px;border:4px solid #2a2230}
+#bubble .w{opacity:0}
+#bubble .w.on{opacity:1}
+#tail{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.row{display:flex;align-items:center;gap:18px;font-size:38px;font-weight:700;margin:6px 0}
+.num{width:58px;height:58px;border-radius:50%;background:#ffd166;color:#1f2333;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:34px;flex:none;border:3px solid #2a2230}
+.tick{color:#5ee08f;font-size:40px;font-weight:800}
+.small{font-size:34px;font-weight:500;color:#c9cde0}
+.box{background:#2c3149;border-radius:20px;padding:12px 22px;border:3px solid #3b4262}
+.chip{display:inline-block;background:#2c3149;border:3px solid #ffd166;color:#ffd166;border-radius:40px;padding:8px 22px;font-size:34px;font-weight:700;margin:6px 6px}
+#end{position:absolute;left:90px;right:90px;top:330px;text-align:center;color:#2a2230;opacity:0;background:#fff;border:6px solid #2a2230;border-radius:44px;padding:34px 20px 40px;box-shadow:0 12px 0 #2a223040}
+#end .brand{font-size:40px;font-weight:800;letter-spacing:3px;direction:ltr;margin-top:18px;color:#2a9d8f}
+#end .big{font-family:'Lalezar';font-size:92px;line-height:1.25}
+#end .mid{font-size:44px;font-weight:700;margin-top:10px}
+#end .mail{display:inline-block;margin-top:18px;font-size:36px;font-weight:700;direction:ltr;background:#ffd166;border:5px solid #2a2230;border-radius:40px;padding:10px 30px}
+</style></head>
+<body>
+<div id="stage">
+<svg id="world" width="1080" height="1920" viewBox="0 0 1080 1920">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3f4"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9c9"/><stop offset="1" stop-color="#f6d6a8"/></linearGradient>
+  <pattern id="stripes" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="30" height="60" fill="#ffffff" opacity=".18"/></pattern>
+  <pattern id="planks" width="180" height="60" patternUnits="userSpaceOnUse">
+   <rect width="180" height="60" fill="#c98f5a"/><path d="M0 58H180M90 0V58" stroke="#a8713f" stroke-width="4"/></pattern>
+ </defs>
+ <g id="cam">
+ <!-- ===== LAYER 1: background ===== -->
+ <g id="L-bg">
+  <rect x="-300" y="-300" width="1680" height="2520" fill="url(#wall)"/>
+  <rect x="-300" y="-300" width="1680" height="1980" fill="url(#stripes)"/>
+  <!-- window -->
+  <g transform="translate(70,560)">
+   <rect x="0" y="0" width="420" height="380" rx="18" fill="url(#sky)" class="ol"/>
+   <circle cx="320" cy="90" r="46" fill="#fff3b0"/>
+   <g fill="#e8c38f" stroke="#2a2230" stroke-width="4">
+    <rect x="20" y="250" width="70" height="130"/><rect x="100" y="210" width="60" height="170"/>
+    <path d="M175 380V230q35-60 70 0V380Z"/><rect x="262" y="260" width="90" height="120"/><rect x="360" y="230" width="52" height="150"/>
+   </g>
+   <g id="palm1" transform="translate(140,380)"><path d="M0 0q-6-90 6-150" stroke="#7a5230" stroke-width="12" fill="none"/>
+    <g transform="translate(6,-150)" fill="#3fa34d" stroke="#2a2230" stroke-width="4">
+     <path d="M0 0q-60-30-90 10q50-10 90-10Z"/><path d="M0 0q60-30 90 10q-50-10-90-10Z"/><path d="M0 0q-30-50-70-50q40 20 70 50Z"/><path d="M0 0q30-50 70-50q-40 20-70 50Z"/></g></g>
+   <path d="M210 0V380M0 190H420" stroke="#2a2230" stroke-width="10"/>
+   <rect x="0" y="0" width="420" height="380" rx="18" fill="none" class="ol" stroke-width="12"/>
+   <rect x="-20" y="370" width="460" height="30" rx="8" fill="#fff" class="ol"/>
+  </g>
+  <!-- clock -->
+  <g transform="translate(860,330)"><circle r="70" fill="#fff" class="ol"/>
+   <g id="clockhands"><path d="M0 0V-46" class="ol" stroke-width="8"/><path id="minhand" d="M0 0V-58" class="ol" stroke-width="5"/></g>
+   <circle r="8" fill="#2a2230"/></g>
+  <!-- cork board -->
+  <g transform="translate(620,580)">
+   <rect width="360" height="300" rx="16" fill="#d9a066" class="ol"/>
+   <rect x="20" y="22" width="120" height="110" fill="#fff59d" class="ol" stroke-width="4" transform="rotate(-4 80 77)"/>
+   <rect x="170" y="30" width="150" height="100" fill="#a5e1ff" class="ol" stroke-width="4" transform="rotate(3 245 80)"/>
+   <rect x="40" y="160" width="140" height="110" fill="#ffb3c1" class="ol" stroke-width="4" transform="rotate(2 110 215)"/>
+   <g transform="translate(250,215)"><path d="M-60 -10L0 -40L60 -10L0 20Z" fill="#2a2230"/><path d="M-34 4v26q34 20 68 0V4" fill="#2a2230"/><path d="M50 -6v40" stroke="#ffd166" stroke-width="6"/><circle cx="50" cy="38" r="8" fill="#ffd166"/></g>
+   <circle cx="80" cy="30" r="9" fill="#e63946"/><circle cx="245" cy="38" r="9" fill="#2a9df4"/><circle cx="110" cy="168" r="9" fill="#2a9d8f"/>
+  </g>
+  <!-- shelf with books -->
+  <g transform="translate(560,1000)">
+   <rect x="0" y="120" width="460" height="22" fill="#8d5a34" class="ol" stroke-width="5"/>
+   <g class="ol" stroke-width="4"><rect x="20" y="20" width="44" height="100" fill="#e76f51"/><rect x="66" y="40" width="38" height="80" fill="#2a9d8f"/><rect x="106" y="10" width="50" height="110" fill="#457b9d"/><rect x="158" y="34" width="40" height="86" fill="#f4a261"/>
+   <rect x="200" y="50" width="96" height="40" fill="#e9c46a" transform="rotate(-14 248 70)"/><rect x="330" y="30" width="46" height="90" fill="#9b5de5"/><rect x="378" y="18" width="52" height="102" fill="#06d6a0"/></g>
+  </g>
+  <!-- floor -->
+  <rect x="-300" y="1440" width="1680" height="800" fill="url(#planks)"/>
+  <rect x="-300" y="1420" width="1680" height="34" fill="#fff" class="ol" stroke-width="5"/>
+  <!-- plant left -->
+  <g transform="translate(60,1440)">
+   <g fill="#4caf50" stroke="#2a2230" stroke-width="5"><path d="M0 -120q-80-70-40-190q40 90 40 190Z"/><path d="M0 -120q70-90 30-200q-50 100-30 200Z"/><path d="M0 -120q-110 0-130-90q90 20 130 90Z"/></g>
+   <path d="M-55 -130H55L40 0H-40Z" fill="#e07a5f" class="ol"/></g>
+  <ellipse cx="540" cy="1640" rx="520" ry="40" fill="#000" opacity=".08"/>
+ </g>
+
+ <!-- ===== LAYER 2: student (Ali) ===== -->
+ <g id="L-ali"><g id="ali">
+  <ellipse cx="0" cy="0" rx="120" ry="18" fill="#000" opacity=".15"/>
+  <g id="a-legL" transform="translate(-34,-230)"><rect x="-27" y="0" width="54" height="215" rx="18" fill="#3d5a80" class="ol"/><path d="M-36 200h80q14 0 14 18v8h-94z" fill="#fff" class="ol"/></g>
+  <g id="a-legR" transform="translate(34,-230)"><rect x="-27" y="0" width="54" height="215" rx="18" fill="#3d5a80" class="ol"/><path d="M36 200h-80q-14 0-14 18v8h94z" fill="#fff" class="ol"/></g>
+  <path d="M-92 -455Q0 -478 92 -455L84 -222Q0 -210 -84 -222Z" fill="#5b9bd5" class="ol"/>
+  <path d="M-40 -466L0 -420L40 -466" fill="#e8f1fb" class="ol" stroke-width="5"/>
+  <path d="M0 -420V-235" stroke="#2a2230" stroke-width="4"/><circle cx="-10" cy="-380" r="5" fill="#2a2230"/><circle cx="-10" cy="-320" r="5" fill="#2a2230"/><circle cx="-10" cy="-260" r="5" fill="#2a2230"/>
+  <path d="M-70 -460L-62 -260M70 -460L62 -260" stroke="#e76f51" stroke-width="16" stroke-linecap="round"/>
+  <rect x="-20" y="-500" width="40" height="44" fill="#d9a77a" class="ol" stroke-width="5"/>
+  <g id="a-head" transform="translate(0,-580)">
+   <circle cx="-86" cy="6" r="18" fill="#d9a77a" class="ol" stroke-width="5"/><circle cx="86" cy="6" r="18" fill="#d9a77a" class="ol" stroke-width="5"/>
+   <ellipse cx="0" cy="0" rx="86" ry="90" fill="#d9a77a" class="ol"/>
+   <path d="M-84 -14Q-96 -96 -20 -104Q40 -126 82 -84Q100 -50 86 -12Q70 -56 30 -62Q-10 -40 -60 -58Q-78 -40 -84 -14Z" fill="#2b1d16" class="ol" stroke-width="5"/>
+   <g id="a-face">
+    <g id="a-brows"><path id="a-browL" d="M-50 -34L-14 -34" class="ol" stroke-width="8"/><path id="a-browR" d="M14 -34L50 -34" class="ol" stroke-width="8"/></g>
+    <g id="a-eyes"><ellipse cx="-32" cy="0" rx="9" ry="13" fill="#2a2230"/><ellipse cx="32" cy="0" rx="9" ry="13" fill="#2a2230"/></g>
+    <g fill="none" stroke="#2a2230" stroke-width="5"><rect x="-58" y="-22" width="52" height="42" rx="14"/><rect x="6" y="-22" width="52" height="42" rx="14"/><path d="M-6 -4H6"/></g>
+    <path d="M-4 22q6 8 12 0" fill="none" stroke="#a0694a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-48 34Q0 92 48 34Q40 70 0 76Q-40 70 -48 34Z" fill="#2b1d16" opacity=".22"/>
+    <path id="a-smile" d="M-22 46Q0 64 22 46" fill="none" class="ol" stroke-width="6"/><ellipse id="a-mouth" cx="0" cy="50" rx="18" ry="4" fill="#7a2e2e" class="ol" stroke-width="5"/>
+   </g>
+   <g id="a-cap" opacity="0"><path d="M-90 -86L0 -124L90 -86L0 -50Z" fill="#2a2230"/><path d="M-50 -74v24q50 22 100 0v-24" fill="#2a2230"/><path d="M80 -84v52" stroke="#ffd166" stroke-width="6"/><circle cx="80" cy="-30" r="9" fill="#ffd166"/></g>
+  </g>
+  <g id="a-armL" transform="translate(-84,-440)"><rect x="-21" y="-12" width="42" height="130" rx="21" fill="#5b9bd5" class="ol"/>
+   <g id="a-foreL" transform="translate(0,110)"><rect x="-17" y="-8" width="34" height="112" rx="17" fill="#d9a77a" class="ol"/><g transform="translate(0,110)"><circle r="25" fill="#d9a77a" class="ol"/><path d="M-20 -6q-16 -6 -14 -22" fill="none" class="ol" stroke-width="5"/></g></g></g>
+  <g id="a-armR" transform="translate(84,-440)"><rect x="-21" y="-12" width="42" height="130" rx="21" fill="#5b9bd5" class="ol"/>
+   <g id="a-foreR" transform="translate(0,110)"><rect x="-17" y="-8" width="34" height="112" rx="17" fill="#d9a77a" class="ol"/><g transform="translate(0,110)"><circle r="25" fill="#d9a77a" class="ol"/><path d="M20 -6q16 -6 14 -22" fill="none" class="ol" stroke-width="5"/><path id="a-finger" d="M0 20V58" class="ol" stroke-width="16" opacity="0"/><path id="a-finger2" d="M0 20V58" stroke="#d9a77a" stroke-width="8" stroke-linecap="round" opacity="0"/></g></g></g>
+ </g></g>
+
+ <!-- ===== LAYER 3: SHWANI employee (Zainab) ===== -->
+ <g id="L-zai"><g id="zai">
+  <ellipse cx="0" cy="0" rx="130" ry="18" fill="#000" opacity=".15"/>
+  <path id="z-shoeL" d="M-70 -4q0 -24 34 -24h20v28z" fill="#6d3b2a" class="ol" stroke-width="5"/>
+  <path id="z-shoeR" d="M70 -4q0 -24 -34 -24h-20v28z" fill="#6d3b2a" class="ol" stroke-width="5"/>
+  <path d="M-84 -450Q0 -470 84 -450L128 -22Q0 -6 -128 -22Z" fill="#2a9d8f" class="ol"/>
+  <path d="M-84 -450L-40 -440L-62 -18Q-100 -16 -128 -22Z" fill="#f2b134" class="ol" stroke-width="5"/>
+  <path d="M84 -450L40 -440L62 -18Q100 -16 128 -22Z" fill="#f2b134" class="ol" stroke-width="5"/>
+  <path d="M-96 -470Q0 -500 96 -470L60 -400Q0 -360 -60 -400Z" fill="#7b4f8a" class="ol"/>
+  <path d="M-26 -400L0 -300L26 -400" fill="none" stroke="#e63946" stroke-width="6"/>
+  <g transform="translate(0,-268)"><rect x="-32" y="-36" width="64" height="80" rx="8" fill="#fff" class="ol" stroke-width="5"/><rect x="-32" y="-36" width="64" height="20" rx="6" fill="#2a9d8f"/><circle cx="0" cy="8" r="12" fill="#f2c9a4" stroke="#2a2230" stroke-width="3"/><path d="M-18 32H18" stroke="#2a2230" stroke-width="4"/></g>
+  <g id="z-head" transform="translate(0,-575)">
+   <path d="M-104 10Q-112 -110 0 -112Q112 -110 104 10Q100 80 60 106H-60Q-100 80 -104 10Z" fill="#7b4f8a" class="ol"/>
+   <ellipse cx="0" cy="8" rx="68" ry="80" fill="#f2c9a4" class="ol" stroke-width="5"/>
+   <path d="M-70 -30Q0 -92 70 -30Q60 -70 0 -76Q-60 -70 -70 -30Z" fill="#7b4f8a"/>
+   <g id="z-face">
+    <g id="z-brows"><path id="z-browL" d="M-44 -24L-14 -26" class="ol" stroke-width="7"/><path id="z-browR" d="M14 -26L44 -24" class="ol" stroke-width="7"/></g>
+    <g id="z-eyes"><ellipse cx="-28" cy="4" rx="9" ry="13" fill="#2a2230"/><ellipse cx="28" cy="4" rx="9" ry="13" fill="#2a2230"/>
+</g>
+    <ellipse cx="-44" cy="34" rx="14" ry="8" fill="#ff8fa3" opacity=".6"/><ellipse cx="44" cy="34" rx="14" ry="8" fill="#ff8fa3" opacity=".6"/>
+    <path d="M-4 26q5 7 10 0" fill="none" stroke="#c98a6a" stroke-width="5" stroke-linecap="round"/>
+    <path id="z-smile" d="M-20 48Q0 66 20 48" fill="none" class="ol" stroke-width="6"/><ellipse id="z-mouth" cx="0" cy="54" rx="16" ry="4" fill="#9e2f45" class="ol" stroke-width="5"/>
+   </g>
+  </g>
+  <g id="z-tablet" opacity="0"><rect x="-70" y="-48" width="140" height="96" rx="12" fill="#1f2333" class="ol" stroke-width="5"/><rect x="-56" y="-36" width="112" height="72" rx="6" fill="#8fd3f4"/><path d="M-40 -16H30M-40 0H40M-40 16H10" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+  <g id="z-armL" transform="translate(-86,-440)"><rect x="-22" y="-12" width="44" height="130" rx="22" fill="#f2b134" class="ol"/>
+   <g id="z-foreL" transform="translate(0,110)"><rect x="-19" y="-8" width="38" height="104" rx="19" fill="#f2b134" class="ol"/><g transform="translate(0,108)"><circle r="23" fill="#f2c9a4" class="ol"/><path d="M-18 -6q-16 -6 -14 -22" fill="none" class="ol" stroke-width="5"/><path id="z-finger" d="M0 18V56" class="ol" stroke-width="16" opacity="0"/><path id="z-finger2" d="M0 18V56" stroke="#f2c9a4" stroke-width="8" stroke-linecap="round" opacity="0"/></g></g></g>
+  <g id="z-armR" transform="translate(86,-440)"><rect x="-22" y="-12" width="44" height="130" rx="22" fill="#f2b134" class="ol"/>
+   <g id="z-foreR" transform="translate(0,110)"><rect x="-19" y="-8" width="38" height="104" rx="19" fill="#f2b134" class="ol"/><g transform="translate(0,108)"><circle r="23" fill="#f2c9a4" class="ol"/><path d="M18 -6q16 -6 14 -22" fill="none" class="ol" stroke-width="5"/></g></g></g>
+ </g></g>
+
+ <!-- ===== LAYER 4: effects ===== -->
+ <g id="L-fx">
+  <g id="fx-sweat"><path d="M0 0q-14 22 0 30q14 -8 0 -30Z" fill="#8fd3f4" class="ol" stroke-width="4"/></g>
+  <g id="fx-sweat2"><path d="M0 0q-12 18 0 26q12 -8 0 -26Z" fill="#8fd3f4" class="ol" stroke-width="4"/></g>
+  <g id="fx-q" font-family="Lalezar" font-size="110" fill="#e63946" stroke="#2a2230" stroke-width="5" paint-order="stroke">
+   <text id="q1" x="0" y="0">؟</text><text id="q2" x="0" y="0" font-size="80">؟</text><text id="q3" x="0" y="0" font-size="64">؟</text></g>
+  <g id="fx-bulb"><circle r="46" fill="#ffd166" class="ol"/><rect x="-22" y="40" width="44" height="30" rx="6" fill="#adb5bd" class="ol" stroke-width="5"/>
+   <g stroke="#ffd166" stroke-width="10" stroke-linecap="round"><path d="M0 -70V-96M60 -40L80 -56M-60 -40L-80 -56M70 10H96M-70 10H-96"/></g></g>
+  <g id="fx-spark"></g>
+  <g id="fx-conf"></g>
+ </g>
+ </g>
+</svg>
+
+<!-- ===== LAYER 5: dialogue and step cards ===== -->
+<div id="ui">
+ <div id="pill"></div>
+ <div id="dots"></div>
+ <div id="card"></div>
+ <svg id="tail" width="1080" height="1920"><path id="tailp" d="" fill="#fff" stroke="#2a2230" stroke-width="6" stroke-linejoin="round"/></svg>
+ <div id="bubble"><span class="who"></span><div class="txt"></div></div>
+ <div id="end"><div class="big">مشروع تخرّجك<br>خطوة بخطوة</div><div class="mid">وياك لحد المناقشة</div><div class="brand">SHWANI COMPANY</div><div class="mail">shwanicompany@gmail.com</div></div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=x=>{x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x,0,1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+/* ---------- poses: [left arm out, left elbow, right arm out, right elbow] (degrees, outward / inward bend) ---------- */
+const P={
+ rest:[10,6,10,6], hips:[45,84,45,84], stress:[120,-97,120,-97],
+ explainL:[62,-118,45,84],   // left arm (towards Ali) raised, finger up; right on hip
+ presentL:[58,-24,12,6],     // left palm out towards Ali
+ tabletL:[62,-118,14,92],     // zainab: finger up + tablet in right hand
+ tablet:[16,86,14,92],
+ askR:[12,6,58,-24],         // ali: right palm out towards Zainab
+ pointR:[45,84,50,-130],    // ali: right finger up
+ chin:[45,84,50,-130],        // ali: hand on chin (right)
+ cheer:[160,12,160,12], wave:[12,6,130,26], walk:[14,8,14,8],
+};
+/* expressions: brow tilt (deg, + = worried), eye squash 0..1 (happy arcs), mouth smile */
+const E={worried:{b:18,h:0,s:-1},neutral:{b:0,h:0,s:0},happy:{b:0,h:0,s:1,l:6},joy:{b:0,h:1,s:1,l:8},think:{b:10,h:0,s:0},surprised:{b:0,h:0,s:0,l:14}};
+
+/* ---------- script ---------- */
+const A='علي',Z='زينب';
+const S=[
+ {who:A,t:'يَمعَوَّد! مشروع التخرّج لازم أسلّمه... ومَدري منين أبدي!',a:'stress',ae:'worried',z:null,fx:'stress',cam:'intro'},
+ {who:null,dur:1.6,a:'rest',ae:'surprised',z:'walk',ze:'happy',enter:1,cam:'intro'},
+ {who:Z,t:'هَلا علي! لا تحتار، تعال نكتبه سَوَه خطوة بخطوة.',a:'rest',ae:'neutral',z:'presentL',ze:'happy',cam:'intro'},
+ {who:A,t:'صُدُگ؟ زين، شُنُو أوّل شْي؟',a:'askR',ae:'happy',z:'tablet',ze:'happy',cam:'intro'},
+ {who:Z,t:'أوّل شْي العنوان. جاوب على ثلاث أسئلة: شُنُو المشكلة؟ لمَنو؟ وشْلُون راح تحلْها؟',a:'hips',ae:'neutral',z:'tabletL',ze:'neutral',step:1,card:'c1'},
+ {who:A,t:'يعني مثلاً: نظام حجز مواعيد إلكتروني لعيادات الأسنان؟',a:'chin',ae:'think',z:'tablet',ze:'neutral',step:1,card:'c1b'},
+ {who:Z,t:'عاشت إيدَك! هذا عنوان واضح ويِنفِهم من أوّل قراية.',a:'rest',ae:'joy',z:'presentL',ze:'joy',step:1,card:'c1c',fx:'spark'},
+ {who:Z,t:'بالفصل الأوّل اكتب المشكلة بسطرين، وبعدها ثلاث أهداف تِگدر تقيسها.',a:'hips',ae:'neutral',z:'tabletL',ze:'neutral',step:2,card:'c2'},
+ {who:A,t:'والدراسات السابقة؟ هاي أصعب شْي!',a:'stress',ae:'worried',z:'tablet',ze:'neutral',step:3,card:'c3a',fx:'sweat'},
+ {who:Z,t:'دوّر على ٥ لـ ١٠ بحوث قريبة، ولكل بحث اكتب: شسَوّوا؟ وشُنُو الفرق بينه وبين مشروعَك؟',a:'rest',ae:'neutral',z:'tabletL',ze:'neutral',step:3,card:'c3'},
+ {who:Z,t:'بعدين اشرح شْلُون بنيته: الأدوات، والمخطّط، وخطوات الشغل بالصور.',a:'chin',ae:'think',z:'presentL',ze:'neutral',step:4,card:'c4'},
+ {who:Z,t:'اعرض النتائج بجدول أو رسم، وبالخاتمة گول شُنُو حقّقت وشُنُو تنصح.',a:'hips',ae:'neutral',z:'tabletL',ze:'happy',step:5,card:'c5'},
+ {who:Z,t:'وآخر شْي المصادر: كلها بنفس الطريقة، مثل APA.',a:'rest',ae:'neutral',z:'presentL',ze:'neutral',step:6,card:'c6'},
+ {who:Z,t:'ونصيحة: كل فصل خلّصه بْوَكْتَه، وراويه للمشرف.',a:'rest',ae:'happy',z:'tabletL',ze:'happy',step:6,card:'c6b'},
+ {who:A,t:'هسّه فهمت! بس إذا تعطّلت بنص الطريق؟',a:'pointR',ae:'surprised',z:'tablet',ze:'happy',fx:'bulb',cam:'outro'},
+ {who:Z,t:'دِزّلنا رسالة، وإحنا وياك لحد يوم المناقشة.',a:'rest',ae:'happy',z:'presentL',ze:'joy',cam:'outro'},
+ {who:A,t:'عاشت إيدِچ!',a:'cheer',ae:'joy',z:'cheer',ze:'joy',fx:'cap',cam:'outro'},
+ {who:null,dur:3.6,a:'cheer',ae:'joy',z:'cheer',ze:'joy',fx:'end',cam:'end'},
+];
+// timing: words appear one by one, then time to read
+let T=0.25;
+for(const b of S){
+  if(b.t){b.words=b.t.split(' ');b.type=b.words.length*0.11;b.dur=b.dur||(0.9+b.type+b.t.length*0.055);}
+  b.s=T;T+=b.dur;b.e=T;
+}
+const TOTAL=T+0.2;
+window.TOTAL=TOTAL;
+// carry step/card through beats
+let lastStep=0;for(const b of S){if(b.step)lastStep=b.step;b.stepNow=b.cam==='outro'||b.cam==='end'?0:(b.step||0);}
+function beatAt(t){for(let i=S.length-1;i>=0;i--)if(t>=S[i].s)return i;return 0}
+
+/* ---------- rig ---------- */
+function setArm(pre,side,out,elb){
+  const sgn=side==='L'?1:-1;
+  $(pre+'-arm'+side).setAttribute('transform',`translate(${sgn*-1*(pre==='a'?84:86)},-440) rotate(${sgn*out})`);
+  $(pre+'-fore'+side).setAttribute('transform',`translate(0,110) rotate(${-sgn*elb})`);
+}
+function poseAt(t,who){ // blended arm angles
+  const key=who==='a'?'a':'z';
+  const i=beatAt(t);const cur=S[i];const prev=S[Math.max(0,i-1)];
+  const pc=P[cur[key]||'rest'],pp=P[prev[key]||'rest'];
+  const k=ease((t-cur.s)/0.4);
+  return pc.map((v,j)=>lerp(pp[j],v,i===0?1:k));
+}
+function exprAt(t,who){
+  const key=who==='a'?'ae':'ze';const i=beatAt(t);const cur=S[i],prev=S[Math.max(0,i-1)];
+  const ec=E[cur[key]||'neutral'],ep=E[prev[key]||'neutral'];const k=ease((t-cur.s)/0.3);
+  return {b:lerp(ep.b,ec.b,k),h:lerp(ep.h,ec.h,k),s:lerp(ep.s,ec.s,k),l:lerp(ep.l||0,ec.l||0,k)};
+}
+function speakingAt(t,name){const b=S[beatAt(t)];if(b.who!==name)return 0;const lt=t-b.s;return lt<b.type+0.25?1:0}
+function blink(t,seed){const p=(t+seed)%3.7;return p<0.12?Math.abs(Math.sin(p/0.12*Math.PI)):0}
+function face(pre,t,lookX,seed,name){
+  const e=exprAt(t,pre);
+  const bl=blink(t,seed);
+  const eyes=$(pre+'-eyes');
+  const sq=Math.max(bl,e.h*0.85);
+  eyes.setAttribute('transform',`translate(${lookX},${pre==='a'?0:4}) scale(1,${1-sq*0.85}) translate(0,${pre==='a'?0:-4})`);
+  $(pre+'-browL').setAttribute('transform',`translate(${lookX},${-Math.abs(e.b)*0.4-e.l}) rotate(${-e.b} -30 -30)`);
+  $(pre+'-browR').setAttribute('transform',`translate(${lookX},${-Math.abs(e.b)*0.4-e.l}) rotate(${e.b} 30 -30)`);
+  const talk=speakingAt(t,name);
+  const flap=talk?(0.5+0.5*Math.sin(t*26+Math.sin(t*7)*2)):0;
+  const m=$(pre+'-mouth');
+  const ry=4+flap*11+(e.s>0.5&&!talk?2:0);
+  m.setAttribute('ry',ry.toFixed(1));m.setAttribute('rx',(18+e.s*6-(flap*3)).toFixed(1));
+  m.setAttribute('cx',lookX*0.8);
+  const smile=!talk&&e.s>=0;m.style.display=smile?'none':'';const sm=$(pre+'-smile');sm.style.display=smile?'':'none';
+  sm.setAttribute('transform',`translate(${lookX*0.8},0) scale(${1+e.s*0.25},${0.6+e.s*0.6})`);
+}
+function rig(pre,t,x,name,opts){
+  const g=$(pre==='a'?'ali':'zai');
+  const talk=speakingAt(t,name);
+  const breathe=Math.sin(t*2.4+(pre==='a'?0:1.3));
+  const walking=opts.walking||0;
+  const bob=walking?Math.abs(Math.sin(t*9))*-12:0;
+  const sc=0.9;
+  g.setAttribute('transform',`translate(${x},${1620+bob}) scale(${sc*(1-breathe*0.004)},${sc*(1+breathe*0.008)})`);
+  let ang=poseAt(t,pre);
+  if(walking){ang=[14+Math.sin(t*9)*18,8,14-Math.sin(t*9)*18,8];}
+  // gesturing while speaking: the active arm sways a little
+  if(talk){const w=Math.sin(t*5.5)*6;ang=[ang[0]+(pre==='z'?w:0),ang[1]+(pre==='z'?w*0.6:0),ang[2]+(pre==='a'?w:0),ang[3]+(pre==='a'?w*0.6:0)];}
+  if(opts.cheer){const w=Math.sin(t*10)*8;ang=[ang[0]+w,ang[1],ang[2]-w,ang[3]];}
+  if(opts.stress){const w=Math.sin(t*8)*5;ang=[ang[0]+w,ang[1],ang[2]+w,ang[3]];}
+  setArm(pre,'L',ang[0],ang[1]);setArm(pre,'R',ang[2],ang[3]);
+  // legs
+  if(pre==='a'){
+    const lw=walking?Math.sin(t*9)*16:0;
+    $('a-legL').setAttribute('transform',`translate(-34,-230) rotate(${lw})`);
+    $('a-legR').setAttribute('transform',`translate(34,-230) rotate(${-lw})`);
+  }else{
+    const lw=walking?Math.sin(t*9)*14:0;
+    $('z-shoeL').setAttribute('transform',`translate(${lw},0)`);$('z-shoeR').setAttribute('transform',`translate(${-lw},0)`);
+  }
+  // head
+  const tilt=(talk?Math.sin(t*3.1)*4:Math.sin(t*1.1+(pre==='a'?0:2))*1.5)+(opts.stress?Math.sin(t*6)*6:0);
+  $(pre+'-head').setAttribute('transform',`translate(0,${pre==='a'?-580:-575}) rotate(${tilt})`);
+  face(pre,t,opts.look,pre==='a'?0:1.7,name);
+}
+
+/* ---------- cards ---------- */
+const STEPS=['','العنوان','المقدّمة والأهداف','الدراسات السابقة','التصميم والتنفيذ','النتائج والخاتمة','المصادر'];
+let cardKey=null;
+function fade(el,k){el.style.opacity=clamp(k,0,1);el.style.transform=`translateY(${(1-clamp(k,0,1))*18}px)`}
+function card(t){
+  const b=S[beatAt(t)];const st=b.stepNow;
+  const pill=$('pill'),dots=$('dots'),cd=$('card');
+  if(!st){
+    // fade everything out over 0.4s after the last step
+    const lastStepEnd=S.filter(x=>x.stepNow).slice(-1)[0].e;
+    const k=1-ease((t-lastStepEnd)/0.4);
+    [pill,dots,cd].forEach(el=>el.style.opacity=t<S[4].s?0:k);
+    if(t<S[4].s)return;
+    if(k<=0)return;
+  }else{[pill,dots,cd].forEach(el=>el.style.opacity=1)}
+  const step=st||6;
+  pill.innerHTML=`الخطوة <span class="n">${AR(step)}</span> · ${STEPS[step]}`;
+  const first=S.find(x=>x.stepNow===step);
+  const ink=back((t-first.s)/0.45);
+  pill.style.transform=`translateX(-50%) scale(${step===1?ink:1})`;
+  dots.innerHTML=[1,2,3,4,5,6].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('');
+  const key=(st?b.card:cardKey)||cardKey;
+  const lt=t-first.s;
+  if(key!==cardKey||true){cd.innerHTML=CARDS[key.replace(/[abc]$/,'')](t,b,lt);cardKey=key}
+  // pop in for a new step
+  const pk=back(lt/0.5);cd.style.transform=`scale(${lerp(.85,1,pk)})`;cd.style.opacity=st?clamp(lt/0.25,0,1):cd.style.opacity;
+}
+function sub(t,b){return t-b.s}
+const beatBy=card=>S.find(x=>x.card===card);
+const op=(k)=>`style="opacity:${clamp(k,0,1)};transform:translateX(${(1-clamp(k,0,1))*-30}px)"`;
+const CARDS={
+ c1(t){
+  const b=beatBy('c1'),lt=t-b.s;const qs=['شُنُو المشكلة؟','لمَنو؟','شْلُون تحلْها؟'];
+  let h='<div class="small" style="margin-bottom:6px">العنوان = جواب ثلاث أسئلة</div>';
+  qs.forEach((q,i)=>{const k=(lt-0.9-i*1.1)/0.35;h+=`<div class="row" ${op(k)}><div class="num">${AR(i+1)}</div>${q}</div>`});
+  const b2=beatBy('c1b'),l2=t-b2.s;
+  if(l2>0){const title='نظام حجز مواعيد إلكتروني لعيادات الأسنان';const n=Math.floor(clamp(l2/2.0,0,1)*title.split(' ').length);
+   const ok=t>beatBy('c1c').s+0.3;
+   h=h.replace('<div class="small"','<div class="small" style="display:none"');
+   h+=`<div class="box" style="margin-top:10px;font-size:36px;font-weight:700;display:flex;justify-content:space-between;align-items:center;${ok?'border-color:#5ee08f':''}"><span>${title.split(' ').slice(0,n).join(' ')}<span style="opacity:${Math.floor(t*3)%2}">|</span></span>${ok?'<span class="tick">✓</span>':''}</div>`;}
+  return h;},
+ c2(t){
+  const b=beatBy('c2'),lt=t-b.s;
+  let h='<div style="font-size:38px;font-weight:800;margin-bottom:8px">الفصل الأوّل</div>';
+  const k1=(lt-0.6)/0.4;h+=`<div class="row" ${op(k1)}><span class="chip" style="margin:0">المشكلة</span><span class="small">بسطرين واضحين</span></div>`;
+  h+=`<div class="row" ${op((lt-1.6)/0.4)} style="margin-top:12px"><span class="chip" style="margin:0">الأهداف</span>`;
+  for(let i=0;i<3;i++){const k=(lt-2.4-i*0.6)/0.3;h+=`<span class="num" style="opacity:${clamp(k,0,1)};transform:scale(${back(k)})">${AR(i+1)}</span>`}
+  h+='</div>';
+  h+=`<div class="small" ${op((lt-4.4)/0.4)} style="margin-top:10px">كل هدف تِگدر تقيسه وتتأكد منه</div>`;
+  return h;},
+ c3(t){
+  const ba=beatBy('c3a'),lt=t-ba.s;const q='حجز مواعيد عيادات';const n=Math.floor(clamp((lt-0.5)/1.4,0,1)*q.length);
+  let h=`<div class="box" style="font-size:34px;font-weight:700;display:flex;gap:14px;align-items:center"><span style="font-size:34px">🔍</span>${q.slice(0,n)}<span style="opacity:${Math.floor(t*3)%2}">|</span></div>`;
+  const b=beatBy('c3'),l2=t-b.s;
+  const rows=Math.floor(clamp((l2-0.4)/4.5,0,1)*3.999);
+  for(let i=0;i<3;i++){const k=(l2-0.4-i*1.5)/0.35;
+   h+=`<div class="row" ${op(k)} style="font-size:32px;margin-top:10px"><span class="num" style="width:48px;height:48px;font-size:28px">${AR(i+1)}</span><span class="small" style="color:#fff">بحث قريب</span><span class="chip" style="font-size:28px;padding:4px 16px;margin:0">شسَوّوا؟</span><span class="chip" style="font-size:28px;padding:4px 16px;margin:0;border-color:#5ee08f;color:#5ee08f">الفرق؟</span></div>`}
+  if(l2>0)h+=`<div style="position:absolute;left:34px;top:30px;font-size:36px;font-weight:800;color:#ffd166;direction:rtl">${AR(Math.min(10,Math.floor(clamp((l2-0.4)/5.5,0,1)*10)))} / ${AR(10)}</div>`;
+  return h;},
+ c4(t){
+  const b=beatBy('c4'),lt=t-b.s;const nodes=['المستخدم','التطبيق','قاعدة البيانات'];
+  let h='<div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;direction:rtl">';
+  nodes.forEach((n,i)=>{const k=(lt-0.5-i*1.0)/0.35;
+   h+=`<div class="box" style="font-size:32px;font-weight:700;text-align:center;min-width:190px;opacity:${clamp(k,0,1)};transform:scale(${back(k)})">${n}</div>`;
+   if(i<2){const ka=clamp((lt-1.0-i*1.0)/0.4,0,1);h+=`<div style="font-size:52px;color:#ffd166;font-weight:800;opacity:${ka}">←</div>`}});
+  h+='</div><div style="margin-top:26px;text-align:center">';
+  ['الأدوات','المخطّط','صور الشغل'].forEach((c,i)=>{const k=(lt-3.6-i*0.6)/0.3;h+=`<span class="chip" style="opacity:${clamp(k,0,1)}">${c}</span>`});
+  return h+'</div>';},
+ c5(t){
+  const b=beatBy('c5'),lt=t-b.s;const hs=[.45,.7,.55,.95];
+  let h='<div style="display:flex;gap:30px;align-items:flex-end"><div style="display:flex;gap:16px;align-items:flex-end;height:200px;padding:0 10px;border-bottom:4px solid #c9cde0">';
+  hs.forEach((v,i)=>{const k=ease((lt-0.4-i*0.25)/0.7);h+=`<div style="width:44px;height:${v*190*k}px;background:${i===3?'#5ee08f':'#ffd166'};border-radius:10px 10px 0 0;border:3px solid #2a2230"></div>`});
+  h+='</div><div style="flex:1">';
+  h+=`<div class="row" ${op((lt-0.6)/0.4)}><span class="chip" style="margin:0">النتائج</span><span class="small">جدول أو رسم</span></div>`;
+  h+=`<div class="row" ${op((lt-3.0)/0.4)}><span class="tick">✓</span>شُنُو حقّقت</div>`;
+  h+=`<div class="row" ${op((lt-4.2)/0.4)}><span style="font-size:36px">💡</span>شُنُو تنصح</div>`;
+  return h+'</div></div>';},
+ c6(t){
+  const b=beatBy('c6'),lt=t-b.s;
+  let h='<div class="small" style="margin-bottom:8px">كل المصادر بشكل واحد (مثال APA):</div>';
+  for(let i=0;i<3;i++){const k=(lt-0.6-i*0.7)/0.35;
+   h+=`<div class="box" ${op(k)} style="direction:ltr;text-align:left;font-size:28px;font-weight:500;margin-top:10px;font-family:Alexandria;opacity:${clamp(k,0,1)}"><b style="color:#ffd166">Author, A.</b> (${2021+i}). <i>Title of the study</i>. Journal, ${i+3}(2).</div>`}
+  const b2=beatBy('c6b'),l2=t-b2.s;
+  if(l2>0){h=`<div style="font-size:38px;font-weight:800;margin-bottom:16px">نصيحة</div>`;
+   const ch=['الفصل ١','الفصل ٢','الفصل ٣','الفصل ٤','الفصل ٥'];
+   h+='<div style="display:flex;gap:12px;flex-wrap:wrap">';ch.forEach((c,i)=>{const k=(l2-0.5-i*0.45)/0.3;const on=k>0;
+    h+=`<span class="chip" style="${on?'border-color:#5ee08f;color:#5ee08f':''}">${on?'✓ ':''}${c}</span>`});
+   h+='</div>';h+=`<div class="row" ${op((l2-3.2)/0.4)} style="margin-top:14px"><span class="small">كل فصل يخلص ← يروح للمشرف</span></div>`}
+  return h;},
+};
+
+/* ---------- bubble ---------- */
+let bubKey=-1;
+function bubble(t,camT){
+  const i=beatAt(t),b=S[i];const bub=$('bubble'),tail=$('tailp');
+  if(!b.who){bub.style.opacity=0;tail.setAttribute('d','');return}
+  const lt=t-b.s;
+  if(bubKey!==i){
+    bub.querySelector('.who').textContent=b.who===A?'علي':'زينب · SHWANI';
+    bub.querySelector('.who').style.background=b.who===A?'#3d7cc9':'#2a9d8f';
+    bub.querySelector('.txt').innerHTML=b.words.map(w=>`<span class="w">${w}</span>`).join(' ');
+    bubKey=i;
+  }
+  const n=Math.floor(lt/0.11)+1;
+  bub.querySelectorAll('.w').forEach((w,j)=>w.classList.toggle('on',j<n));
+  // speaker head position on screen
+  const sx=b.who===A?camT.ax:camT.zx;
+  const headTop=camT.headY;
+  bub.style.width='auto';
+  const bw=Math.min(940,bub.scrollWidth+4);
+  bub.style.width=bw+'px';
+  const bh=bub.offsetHeight;
+  const cx=clamp(lerp(540,sx,0.35),bw/2+40,1080-bw/2-40);
+  const bottom=headTop-44;
+  const k=back(lt/0.3);
+  bub.style.left=(cx-bw/2)+'px';bub.style.top=(bottom-bh)+'px';
+  bub.style.transformOrigin=`${sx-(cx-bw/2)}px 100%`;
+  bub.style.transform=`scale(${lerp(.6,1,k)})`;bub.style.opacity=clamp(lt/0.15,0,1)*(1-clamp((lt-(b.dur-0.12))/0.12,0,1));
+  const tx=clamp(sx,cx-bw/2+60,cx+bw/2-60);
+  const tipY=headTop-6;
+  const s=lerp(.6,1,k);
+  if(bub.style.opacity>0.5)tail.setAttribute('d',`M${tx-26} ${bottom-8}L${lerp(tx,sx,.6)} ${lerp(bottom,tipY,s)}L${tx+26} ${bottom-8}`);else tail.setAttribute('d','');
+}
+
+/* ---------- fx ---------- */
+function fx(t,camT,ax,zx){
+  const b=S[beatAt(t)];
+  const vis=(id,on)=>$(id).style.display=on?'':'none';
+  // sweat & question marks over Ali
+  const stress=b.fx==='stress'||b.fx==='sweat';
+  vis('fx-sweat',stress);vis('fx-sweat2',stress);vis('fx-q',b.fx==='stress');
+  const hy=1620-0.9*640;
+  if(stress){const p=(t*1.4)%1;$('fx-sweat').setAttribute('transform',`translate(${ax+70},${hy-40+p*60}) scale(${1.4-p*0.4})`);$('fx-sweat').style.opacity=1-p;
+    const p2=(t*1.4+0.5)%1;$('fx-sweat2').setAttribute('transform',`translate(${ax-80},${hy-20+p2*60})`);$('fx-sweat2').style.opacity=1-p2;
+    [[ 'q1',-120,-190,0],['q2',60,-230,.8],['q3',140,-160,1.6]].forEach(([id,dx,dy,ph])=>{const s=Math.sin(t*3+ph);$(id).setAttribute('x',ax+dx);$(id).setAttribute('y',hy+dy+s*14);$(id).setAttribute('transform',`rotate(${s*10} ${ax+dx} ${hy+dy})`)});}
+  // bulb
+  vis('fx-bulb',b.fx==='bulb');
+  if(b.fx==='bulb'){const k=back((t-b.s)/0.4);$('fx-bulb').setAttribute('transform',`translate(${ax-190},${hy+40+Math.sin(t*4)*8}) scale(${k})`)}
+  // sparkles
+  const sp=$('fx-spark');
+  if(b.fx==='spark'){const lt=t-b.s;let h='';for(let i=0;i<7;i++){const a=i/7*Math.PI*2,r=60+((lt*120+i*30)%140),o=1-((lt*120+i*30)%140)/140;
+     h+=`<path transform="translate(${ax+Math.cos(a)*r*1.4},${hy-60+Math.sin(a)*r}) scale(${o*1.2})" d="M0 -22L6 -6L22 0L6 6L0 22L-6 6L-22 0L-6 -6Z" fill="#ffd166" stroke="#2a2230" stroke-width="3" opacity="${o}"/>`}sp.innerHTML=h}else sp.innerHTML='';
+  // confetti + cap
+  const capB=S.find(x=>x.fx==='cap');const conf=$('fx-conf');
+  if(t>=capB.s){const lt=t-capB.s;let h='';const cols=['#e63946','#ffd166','#2a9d8f','#3d7cc9','#9b5de5','#06d6a0'];
+    for(let i=0;i<70;i++){const r1=Math.sin(i*12.9898)*43758.5453%1,r2=Math.sin(i*78.233)*12345.678%1,r3=Math.sin(i*3.7)*999.1%1;
+      const x=540+(Math.abs(r1)-0.5)*1300+Math.sin(lt*2+i)*30;const y=-60+(lt*(260+Math.abs(r2)*260))-Math.abs(r3)*500;
+      if(y<-40||y>1900)continue;
+      h+=`<rect x="${x}" y="${y}" width="18" height="30" rx="4" fill="${cols[i%6]}" stroke="#2a2230" stroke-width="2.5" transform="rotate(${lt*200*(r3>0?1:-1)+i*20} ${x+9} ${y+15})"/>`}
+    conf.innerHTML=h;}else conf.innerHTML='';
+  // cap: thrown up from Ali's hand, lands on his head
+  const cap=$('a-cap');
+  if(t>=capB.s){const lt=t-capB.s;cap.setAttribute('opacity',1);
+    const up=lt<1.2?-Math.sin(clamp(lt/1.2,0,1)*Math.PI)*320:0;const spin=lt<1.2?lt*600:0;
+    cap.setAttribute('transform',`translate(0,${up}) rotate(${spin} 0 -86)`);}else cap.setAttribute('opacity',0);
+}
+
+/* ---------- camera ---------- */
+function camAt(t){
+  const shots={intro:{s:1.12,y:1180,x:540},step:{s:1,y:960,x:540},outro:{s:1.1,y:1180,x:540},end:{s:0.96,y:1180,x:540}};
+  const i=beatAt(t);const name=b=>b.cam||'step';
+  const cur=shots[name(S[i])],prev=shots[name(S[Math.max(0,i-1)])];const k=ease((t-S[i].s)/0.8);
+  return {s:lerp(prev.s,cur.s,k),y:lerp(prev.y,cur.y,k),x:lerp(prev.x,cur.x,k)};
+}
+
+function render(t){
+  // character positions
+  const enter=S.find(x=>x.enter);
+  const ke=ease((t-enter.s)/enter.dur);
+  const zx=lerp(1300,760,ke);
+  const ax=lerp(470,320,ease((t-enter.s-0.3)/1.2));
+  const walking=t>=enter.s&&t<enter.e?1:0;
+  const c=camAt(t);
+  // camera: scale about the point (540, c.y) keeping it at (540, c.y)
+  $('cam').setAttribute('transform',`translate(${540-c.x*c.s+ (c.x-540)},${c.y-c.y*c.s}) scale(${c.s})`);
+  const toScreen=(x,y)=>({x:540-c.x*c.s+(c.x-540)+x*c.s,y:c.y-c.y*c.s+y*c.s});
+  const b=S[beatAt(t)];
+  rig('a',t,ax,A,{look:t<enter.s?0:8,stress:b.a==='stress',cheer:b.a==='cheer'});
+  rig('z',t,zx,Z,{look:-8,walking,cheer:b.z==='cheer'});
+  $('L-zai').style.display=t<enter.s-0.01?'none':'';
+  // tablet in Zainab's right hand
+  const zt=b.z==='tablet'||b.z==='tabletL';$('z-tablet').setAttribute('opacity',zt?1:0);
+  if(zt){const ang=poseAt(t,'z');const r=v=>v*Math.PI/180;const t1=-ang[2],t2=t1+ang[3];
+    const ex=86-110*Math.sin(r(t1)),ey=-440+110*Math.cos(r(t1));const hx=ex-108*Math.sin(r(t2)),hy=ey+108*Math.cos(r(t2));
+    $('z-tablet').setAttribute('transform',`translate(${hx-40},${hy-20}) rotate(-8)`);}
+  // Zainab's pointing finger when explaining, Ali's when he gets the idea
+  const zf=b.z==='tabletL'||b.z==='explainL';['z-finger','z-finger2'].forEach(id=>$(id).setAttribute('opacity',zf?1:0));
+  const af=b.a==='pointR'||b.a==='chin';['a-finger','a-finger2'].forEach(id=>$(id).setAttribute('opacity',af?1:0));
+  // clock
+  $('minhand').setAttribute('transform',`rotate(${t*30})`);
+  const pa=toScreen(ax,0),pz=toScreen(zx,0);
+  const headY=toScreen(0,1620-0.9*690).y;
+  card(t);
+  bubble(t,{ax:pa.x,zx:pz.x,headY});
+  fx(t,c,ax,zx);
+  // end title
+  const eb=S[S.length-1];const ek=back((t-eb.s-0.2)/0.6);
+  $('end').style.opacity=t>eb.s?clamp((t-eb.s)/0.3,0,1):0;$('end').style.transform=`scale(${t>eb.s?ek:0.5})`;
+}
+window.render=render;
+</script>
+</body></html>
