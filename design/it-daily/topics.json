@@ -113,6 +113,41 @@
    "folder": "2026-12-08-it-5-laptop-heat",
    "time": "19:00",
    "row": "milky"
+  },
+  {
+   "date": "2026-12-09",
+   "topic": "ضياع الهاتف أو سرقته: أول 5 خطوات",
+   "folder": "2026-12-09-it-1-lost-phone",
+   "time": "10:30",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-09",
+   "topic": "الاتصال الاحتيالي وطلب رمز التحقق",
+   "folder": "2026-12-09-it-2-otp-scam",
+   "time": "14:30",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-09",
+   "topic": "استرجاع ملف Word أو Excel غير المحفوظ",
+   "folder": "2026-12-09-it-3-recover-word",
+   "time": "17:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-09",
+   "topic": "تغيير كلمة دخول الراوتر الافتراضية",
+   "folder": "2026-12-09-it-4-router-admin",
+   "time": "19:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-09",
+   "topic": "استنزاف بطارية الهاتف",
+   "folder": "2026-12-09-it-5-phone-battery",
+   "time": "23:00",
+   "row": "milky"
   }
  ],
  "stories": [
@@ -160,6 +195,21 @@
    "date": "2026-12-08",
    "time": "20:00",
    "q": "لابتوبك يسخن؟ وين تحطه؟"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "11:00",
+   "q": "ضاع تلفونك الليلة! شنو أول شي تسويه؟"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "16:00",
+   "q": "إجاك اتصال يگلك «أني من الدعم، دزلي الرمز»! شتسوي؟"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "20:00",
+   "q": "تعرف كلمة دخول الراوتر مالتك؟ مو كلمة الواي فاي!"
   }
  ],
  "grid": {
@@ -297,6 +347,42 @@
     "W36 which-cv",
     "slate",
     51
+   ],
+   [
+    "2026-12-09 10:30",
+    "IT lost phone",
+    "terra",
+    52
+   ],
+   [
+    "2026-12-09 14:30",
+    "IT otp scam",
+    "terra",
+    53
+   ],
+   [
+    "2026-12-09 17:00",
+    "IT recover word",
+    "terra",
+    54
+   ],
+   [
+    "2026-12-09 19:00",
+    "IT router admin",
+    "milky",
+    55
+   ],
+   [
+    "2026-12-09 21:00",
+    "W37",
+    "milky",
+    56
+   ],
+   [
+    "2026-12-09 23:00",
+    "IT phone battery",
+    "milky",
+    57
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -323,6 +409,6 @@
    "W56 2026-12-19 12:30": "terra",
    "W57 2026-12-19 21:00": "terra"
   },
-  "next": "Index 52 opens a new row on 2026-12-09. Plan for 9 Dec: IT at 12:30, 14:30, 17:00 one colour (not slate/milky, e.g. terra or charcoal); then 19:00 IT milky, 21:00 W37 milky, 23:00 IT milky. Then 10 Dec opens a new row with W38 (milky) unless moved."
+  "next": "Index 58 opens a new row on 2026-12-10 (W38 milky at 12:30 is idx>=58; 55-57 milky already). Next IT day: first IT post at 10:00 opens row 58-60; avoid milky there (milky row 55-57 just before) unless unavoidable; W38/W39 milky fixed. 9 Dec first IT slot moved 10:00->10:30 because W36 occupies 10:00."
  }
 }
