@@ -148,6 +148,41 @@
    "folder": "2026-12-09-it-5-phone-battery",
    "time": "23:00",
    "row": "milky"
+  },
+  {
+   "date": "2026-12-10",
+   "topic": "اختصارات لوحة المفاتيح في ويندوز",
+   "folder": "2026-12-10-it-1-shortcuts",
+   "time": "10:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-10",
+   "topic": "مسح بيانات الجهاز القديم قبل بيعه",
+   "folder": "2026-12-10-it-2-wipe-old-device",
+   "time": "14:30",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-10",
+   "topic": "سرعة الإنترنت: ميغابت وميغابايت",
+   "folder": "2026-12-10-it-3-internet-speed",
+   "time": "17:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-10",
+   "topic": "تسمية الملفات وتنظيمها في الفريق",
+   "folder": "2026-12-10-it-4-file-naming",
+   "time": "19:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-10",
+   "topic": "بيانات الموقع المخفية في الصور",
+   "folder": "2026-12-10-it-5-photo-location",
+   "time": "23:00",
+   "row": "teal"
   }
  ],
  "stories": [
@@ -210,6 +245,21 @@
    "date": "2026-12-09",
    "time": "20:00",
    "q": "تعرف كلمة دخول الراوتر مالتك؟ مو كلمة الواي فاي!"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "11:00",
+   "q": "شلون تاخذ لقطة شاشة من اللابتوب؟"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "16:00",
+   "q": "بعت تلفونك القديم! شنو سويت قبل لا تسلّمه؟"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "20:00",
+   "q": "باقة نتك 100 ميغا؟ شكد تنزّل ملف بالثانية؟"
   }
  ],
  "grid": {
@@ -383,6 +433,48 @@
     "IT phone battery",
     "milky",
     57
+   ],
+   [
+    "2026-12-10 10:00",
+    "IT shortcuts",
+    "charcoal",
+    58
+   ],
+   [
+    "2026-12-10 14:30",
+    "IT wipe old device",
+    "charcoal",
+    59
+   ],
+   [
+    "2026-12-10 17:00",
+    "IT internet speed",
+    "charcoal",
+    60
+   ],
+   [
+    "2026-12-10 18:00",
+    "W38 (moved from 12:30)",
+    "milky",
+    61
+   ],
+   [
+    "2026-12-10 19:00",
+    "IT file naming",
+    "milky",
+    62
+   ],
+   [
+    "2026-12-10 21:00",
+    "W39",
+    "milky",
+    63
+   ],
+   [
+    "2026-12-10 23:00",
+    "IT photo location",
+    "teal",
+    64
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -409,6 +501,6 @@
    "W56 2026-12-19 12:30": "terra",
    "W57 2026-12-19 21:00": "terra"
   },
-  "next": "Index 58 opens a new row on 2026-12-10 (W38 milky at 12:30 is idx>=58; 55-57 milky already). Next IT day: first IT post at 10:00 opens row 58-60; avoid milky there (milky row 55-57 just before) unless unavoidable; W38/W39 milky fixed. 9 Dec first IT slot moved 10:00->10:30 because W36 occupies 10:00."
+  "next": "Index 65 continues the teal row 64-66 on 2026-12-11: first IT post at 10:00 (teal) + W40 teal at 12:30 complete it. W41 teal 21:00 and W42 teal 12 Dec follow, so IT posts on 11 Dec can also be teal until row 67-69 is full, then choose a new colour (not milky/charcoal-adjacent). W38 was moved 12:30->18:00 on 10 Dec to keep row 58-60 charcoal."
  }
 }
