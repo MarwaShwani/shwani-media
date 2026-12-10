@@ -183,6 +183,41 @@
    "folder": "2026-12-10-it-5-photo-location",
    "time": "23:00",
    "row": "teal"
+  },
+  {
+   "date": "2026-12-11",
+   "topic": "الأجهزة والتطبيقات المرتبطة بحساباتك",
+   "folder": "2026-12-11-it-1-linked-devices",
+   "time": "10:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-11",
+   "topic": "البرنامج المتجمّد ومدير المهام",
+   "folder": "2026-12-11-it-2-frozen-program",
+   "time": "14:30",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-11",
+   "topic": "الذكاء الاصطناعي والبيانات الحساسة",
+   "folder": "2026-12-11-it-3-ai-sensitive-data",
+   "time": "17:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-11",
+   "topic": "الشاشة الثانية والعارض: Win + P",
+   "folder": "2026-12-11-it-4-second-screen",
+   "time": "19:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-11",
+   "topic": "رموز QR المزيفة",
+   "folder": "2026-12-11-it-5-qr-codes",
+   "time": "23:00",
+   "row": "teal"
   }
  ],
  "stories": [
@@ -260,6 +295,21 @@
    "date": "2026-12-10",
    "time": "20:00",
    "q": "باقة نتك 100 ميغا؟ شكد تنزّل ملف بالثانية؟"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "11:00",
+   "q": "تعرف شكد جهاز داخل بحسابك بجوجل؟"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "16:00",
+   "q": "البرنامج تجمّد وما يستجيب! شنو أول شي تسويه؟"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "20:00",
+   "q": "تلصگ بيانات زبائنك بالذكاء الاصطناعي؟"
   }
  ],
  "grid": {
@@ -475,6 +525,48 @@
     "IT photo location",
     "teal",
     64
+   ],
+   [
+    "2026-12-11 10:00",
+    "IT linked devices",
+    "teal",
+    65
+   ],
+   [
+    "2026-12-11 12:30",
+    "W40",
+    "teal",
+    66
+   ],
+   [
+    "2026-12-11 14:30",
+    "IT frozen program",
+    "terra",
+    67
+   ],
+   [
+    "2026-12-11 17:00",
+    "IT AI sensitive data",
+    "terra",
+    68
+   ],
+   [
+    "2026-12-11 19:00",
+    "IT second screen Win+P",
+    "terra",
+    69
+   ],
+   [
+    "2026-12-11 21:00",
+    "W41",
+    "teal",
+    70
+   ],
+   [
+    "2026-12-11 23:00",
+    "IT fake QR",
+    "teal",
+    71
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -501,6 +593,6 @@
    "W56 2026-12-19 12:30": "terra",
    "W57 2026-12-19 21:00": "terra"
   },
-  "next": "Index 65 continues the teal row 64-66 on 2026-12-11: first IT post at 10:00 (teal) + W40 teal at 12:30 complete it. W41 teal 21:00 and W42 teal 12 Dec follow, so IT posts on 11 Dec can also be teal until row 67-69 is full, then choose a new colour (not milky/charcoal-adjacent). W38 was moved 12:30->18:00 on 10 Dec to keep row 58-60 charcoal."
+  "next": "Index 72 completes teal row 70-72 (W41 + IT 11 Dec 23:00 teal): first IT post on 2026-12-12 at 10:00 must be teal. Then W42 teal 12:30 starts row 73-75 (teal W42 + ... choose same teal for IT 14:30 and 17:00 or re-order so a row = W42 + 2 IT teal; W43 reel is charcoal 21:00, W44/W45 charcoal 13 Dec)."
  }
 }
