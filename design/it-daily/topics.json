@@ -218,6 +218,41 @@
    "folder": "2026-12-11-it-5-qr-codes",
    "time": "23:00",
    "row": "teal"
+  },
+  {
+   "date": "2026-12-12",
+   "topic": "انقطاع الكهرباء: حماية الملف والجهاز",
+   "folder": "2026-12-12-it-1-power-cuts",
+   "time": "10:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-12",
+   "topic": "إضافات المتصفح المشبوهة",
+   "folder": "2026-12-12-it-2-browser-extensions",
+   "time": "14:30",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-12",
+   "topic": "اختراق حساب انستغرام أو فيسبوك واسترجاعه",
+   "folder": "2026-12-12-it-3-hacked-account",
+   "time": "17:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-12",
+   "topic": "أذونات التطبيقات في الهاتف",
+   "folder": "2026-12-12-it-4-app-permissions",
+   "time": "19:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-12",
+   "topic": "البرامج المكركة ومخاطرها",
+   "folder": "2026-12-12-it-5-cracked-software",
+   "time": "23:00",
+   "row": "charcoal"
   }
  ],
  "stories": [
@@ -310,6 +345,21 @@
    "date": "2026-12-11",
    "time": "20:00",
    "q": "تلصگ بيانات زبائنك بالذكاء الاصطناعي؟"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "11:00",
+   "q": "الكهرباء طفت وانت شغّال على ملف! شنو يصير بشغلك؟"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "16:00",
+   "q": "انخترق حسابك بالانستا! شنو أول شي تسويه؟"
+  },
+  {
+   "date": "2026-12-12",
+   "time": "20:00",
+   "q": "تعرف شكد تطبيق بتلفونك يشوف موقعك؟"
   }
  ],
  "grid": {
@@ -567,6 +617,48 @@
     "IT fake QR",
     "teal",
     71
+   ],
+   [
+    "2026-12-12 10:00",
+    "IT power cuts",
+    "teal",
+    72
+   ],
+   [
+    "2026-12-12 12:30",
+    "W42",
+    "teal",
+    73
+   ],
+   [
+    "2026-12-12 14:30",
+    "IT browser extensions",
+    "teal",
+    74
+   ],
+   [
+    "2026-12-12 17:00",
+    "IT hacked account",
+    "teal",
+    75
+   ],
+   [
+    "2026-12-12 19:00",
+    "IT app permissions",
+    "charcoal",
+    76
+   ],
+   [
+    "2026-12-12 21:00",
+    "W43 reel",
+    "charcoal",
+    77
+   ],
+   [
+    "2026-12-12 23:00",
+    "IT cracked software",
+    "charcoal",
+    78
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -593,6 +685,6 @@
    "W56 2026-12-19 12:30": "terra",
    "W57 2026-12-19 21:00": "terra"
   },
-  "next": "Index 72 completes teal row 70-72 (W41 + IT 11 Dec 23:00 teal): first IT post on 2026-12-12 at 10:00 must be teal. Then W42 teal 12:30 starts row 73-75 (teal W42 + ... choose same teal for IT 14:30 and 17:00 or re-order so a row = W42 + 2 IT teal; W43 reel is charcoal 21:00, W44/W45 charcoal 13 Dec)."
+  "next": "Index 78 closes charcoal row 76-78 (IT 19:00 + W43 reel 21:00 + IT 23:00, 12 Dec). Rows 70-72 and 73-75 are both teal (forced by W41/W42 colours). 13 Dec: W44 (12:30) and W45 (21:00) are charcoal, row 79 starts that day. Suggestion: IT 10:00 charcoal + W44 12:30 + move W45 to right after W44 inside 13 Dec, so row 79-81 is charcoal; then IT 14:30/17:00/19:00 in one new colour (not charcoal, not sage which W46-48 use on 14 Dec), IT 23:00 opens the next row. Re-check before scheduling."
  }
 }
