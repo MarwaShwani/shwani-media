@@ -253,6 +253,41 @@
    "folder": "2026-12-12-it-5-cracked-software",
    "time": "23:00",
    "row": "charcoal"
+  },
+  {
+   "date": "2026-12-13",
+   "topic": "بريد العمل وبريدك الشخصي: لا تخلطهما",
+   "folder": "2026-12-13-it-1-work-email",
+   "time": "10:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-13",
+   "topic": "تصغير حجم الملف قبل الإرسال",
+   "folder": "2026-12-13-it-2-file-size",
+   "time": "14:30",
+   "row": "slate"
+  },
+  {
+   "date": "2026-12-13",
+   "topic": "امتدادات الملفات المخفية في ويندوز",
+   "folder": "2026-12-13-it-3-file-extensions",
+   "time": "17:00",
+   "row": "slate"
+  },
+  {
+   "date": "2026-12-13",
+   "topic": "كاميرات المراقبة وكلمة سرها الافتراضية",
+   "folder": "2026-12-13-it-4-cctv-passwords",
+   "time": "19:00",
+   "row": "slate"
+  },
+  {
+   "date": "2026-12-13",
+   "topic": "الاجتماع عبر الإنترنت: 4 أشياء قبل أن تدخل",
+   "folder": "2026-12-13-it-5-online-meeting",
+   "time": "23:00",
+   "row": "sage"
   }
  ],
  "stories": [
@@ -360,6 +395,21 @@
    "date": "2026-12-12",
    "time": "20:00",
    "q": "تعرف شكد تطبيق بتلفونك يشوف موقعك؟"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "11:00",
+   "q": "إيميل شغلك وإيميلك الشخصي نفس الإيميل؟"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "16:00",
+   "q": "كاميرا محلك بعدها بكلمة السر الأصلية؟"
+  },
+  {
+   "date": "2026-12-13",
+   "time": "20:00",
+   "q": "إجاك ملف اسمه فاتورة.pdf! شلون تتأكد إنه مو برنامج؟"
   }
  ],
  "grid": {
@@ -659,6 +709,48 @@
     "IT cracked software",
     "charcoal",
     78
+   ],
+   [
+    "2026-12-13 10:00",
+    "IT work email",
+    "charcoal",
+    79
+   ],
+   [
+    "2026-12-13 12:30",
+    "W44",
+    "charcoal",
+    80
+   ],
+   [
+    "2026-12-13 13:30",
+    "W45 (moved from 21:00)",
+    "charcoal",
+    81
+   ],
+   [
+    "2026-12-13 14:30",
+    "IT file size",
+    "slate",
+    82
+   ],
+   [
+    "2026-12-13 17:00",
+    "IT file extensions",
+    "slate",
+    83
+   ],
+   [
+    "2026-12-13 19:00",
+    "IT CCTV passwords",
+    "slate",
+    84
+   ],
+   [
+    "2026-12-13 23:00",
+    "IT online meeting",
+    "sage",
+    85
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -685,6 +777,6 @@
    "W56 2026-12-19 12:30": "terra",
    "W57 2026-12-19 21:00": "terra"
   },
-  "next": "Index 78 closes charcoal row 76-78 (IT 19:00 + W43 reel 21:00 + IT 23:00, 12 Dec). Rows 70-72 and 73-75 are both teal (forced by W41/W42 colours). 13 Dec: W44 (12:30) and W45 (21:00) are charcoal, row 79 starts that day. Suggestion: IT 10:00 charcoal + W44 12:30 + move W45 to right after W44 inside 13 Dec, so row 79-81 is charcoal; then IT 14:30/17:00/19:00 in one new colour (not charcoal, not sage which W46-48 use on 14 Dec), IT 23:00 opens the next row. Re-check before scheduling."
+  "next": "Index 85 (IT online meeting, 13 Dec 23:00, sage) opens row 85-87. 14 Dec: IT 10:00 sage (86) + W46 12:30 sage (87) completes it. Then W47 21:00 and W48 15 Dec 12:30 are sage too (row 88-90: put W47 right after IT posts or move so they stay consecutive; avoid a 3rd sage row by checking). Re-check before scheduling."
  }
 }
