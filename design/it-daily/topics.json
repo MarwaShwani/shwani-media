@@ -288,6 +288,41 @@
    "folder": "2026-12-13-it-5-online-meeting",
    "time": "23:00",
    "row": "sage"
+  },
+  {
+   "date": "2026-12-14",
+   "topic": "برنامج الفدية: ملفاتك انقفلت",
+   "folder": "2026-12-14-it-1-ransomware",
+   "time": "10:00",
+   "row": "sage"
+  },
+  {
+   "date": "2026-12-14",
+   "topic": "استرجاع ملف حُذف بالخطأ",
+   "folder": "2026-12-14-it-2-deleted-file",
+   "time": "14:30",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-14",
+   "topic": "انتهاء دعم ويندوز 10",
+   "folder": "2026-12-14-it-3-windows-10-end",
+   "time": "17:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-14",
+   "topic": "اسم النطاق للموقع: سجّله باسمك",
+   "folder": "2026-12-14-it-4-domain-name",
+   "time": "19:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-14",
+   "topic": "الموقع لا يفتح: 4 أشياء قبل أن تلوم الراوتر",
+   "folder": "2026-12-14-it-5-site-not-opening",
+   "time": "23:00",
+   "row": "sage"
   }
  ],
  "stories": [
@@ -410,6 +445,21 @@
    "date": "2026-12-13",
    "time": "20:00",
    "q": "إجاك ملف اسمه فاتورة.pdf! شلون تتأكد إنه مو برنامج؟"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "11:00",
+   "q": "حذفت ملف بالغلط! أول شي وين تدور عليه؟"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "16:00",
+   "q": "ويندوزك بعده 10؟"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "20:00",
+   "q": "طلعتلك رسالة: ملفاتك انقفلت، ادفع! شتسوي؟"
   }
  ],
  "grid": {
@@ -751,6 +801,48 @@
     "IT online meeting",
     "sage",
     85
+   ],
+   [
+    "2026-12-14 10:00",
+    "IT ransomware",
+    "sage",
+    86
+   ],
+   [
+    "2026-12-14 12:30",
+    "W46",
+    "sage",
+    87
+   ],
+   [
+    "2026-12-14 14:30",
+    "IT deleted file",
+    "teal",
+    88
+   ],
+   [
+    "2026-12-14 17:00",
+    "IT windows 10 EOL",
+    "teal",
+    89
+   ],
+   [
+    "2026-12-14 19:00",
+    "IT domain name",
+    "teal",
+    90
+   ],
+   [
+    "2026-12-14 21:00",
+    "W47",
+    "sage",
+    91
+   ],
+   [
+    "2026-12-14 23:00",
+    "IT site not opening",
+    "sage",
+    92
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -777,6 +869,6 @@
    "W56 2026-12-19 12:30": "terra",
    "W57 2026-12-19 21:00": "terra"
   },
-  "next": "Index 85 (IT online meeting, 13 Dec 23:00, sage) opens row 85-87. 14 Dec: IT 10:00 sage (86) + W46 12:30 sage (87) completes it. Then W47 21:00 and W48 15 Dec 12:30 are sage too (row 88-90: put W47 right after IT posts or move so they stay consecutive; avoid a 3rd sage row by checking). Re-check before scheduling."
+  "next": "Index 93: W48 (15 Dec, sage) must be moved BEFORE the first IT post of 15 Dec (e.g. 09:30) so it completes sage row 91-93 (W47 91, IT site-not-opening 92). Then 15 Dec IT posts open a new row (94+); pick a colour other than sage/teal for variety. Re-check before scheduling."
  }
 }
