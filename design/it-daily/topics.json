@@ -323,6 +323,41 @@
    "folder": "2026-12-14-it-5-site-not-opening",
    "time": "23:00",
    "row": "sage"
+  },
+  {
+   "date": "2026-12-15",
+   "topic": "واتساب: التحقق بخطوتين",
+   "folder": "2026-12-15-it-1-whatsapp-2step",
+   "time": "10:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-15",
+   "topic": "لا صوت في الحاسوب",
+   "folder": "2026-12-15-it-2-no-sound",
+   "time": "14:30",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-15",
+   "topic": "البلوتوث لا يقترن",
+   "folder": "2026-12-15-it-3-bluetooth-pairing",
+   "time": "17:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-15",
+   "topic": "الشاشة سوداء والحاسوب شغّال",
+   "folder": "2026-12-15-it-4-black-screen",
+   "time": "19:00",
+   "row": "slate"
+  },
+  {
+   "date": "2026-12-15",
+   "topic": "مدير كلمات السر",
+   "folder": "2026-12-15-it-5-password-manager",
+   "time": "23:00",
+   "row": "slate"
   }
  ],
  "stories": [
@@ -460,6 +495,21 @@
    "date": "2026-12-14",
    "time": "20:00",
    "q": "طلعتلك رسالة: ملفاتك انقفلت، ادفع! شتسوي؟"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "11:00",
+   "q": "مفعّل التحقق بخطوتين بالواتساب؟"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "16:00",
+   "q": "الشاشة سودة والجهاز شغّال! شنو أول شي تفحصه؟"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "20:00",
+   "q": "سماعة البلوتوث ما تقترن! شتسوي؟"
   }
  ],
  "grid": {
@@ -843,6 +893,48 @@
     "IT site not opening",
     "sage",
     92
+   ],
+   [
+    "2026-12-15 09:30",
+    "W48 (moved from 12:30)",
+    "sage",
+    93
+   ],
+   [
+    "2026-12-15 10:00",
+    "IT whatsapp 2step",
+    "milky",
+    94
+   ],
+   [
+    "2026-12-15 14:30",
+    "IT no sound",
+    "milky",
+    95
+   ],
+   [
+    "2026-12-15 17:00",
+    "IT bluetooth",
+    "milky",
+    96
+   ],
+   [
+    "2026-12-15 19:00",
+    "IT black screen",
+    "slate",
+    97
+   ],
+   [
+    "2026-12-15 21:00",
+    "W49",
+    "slate",
+    98
+   ],
+   [
+    "2026-12-15 23:00",
+    "IT password manager",
+    "slate",
+    99
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -869,6 +961,6 @@
    "W56 2026-12-19 12:30": "terra",
    "W57 2026-12-19 21:00": "terra"
   },
-  "next": "Index 93: W48 (15 Dec, sage) must be moved BEFORE the first IT post of 15 Dec (e.g. 09:30) so it completes sage row 91-93 (W47 91, IT site-not-opening 92). Then 15 Dec IT posts open a new row (94+); pick a colour other than sage/teal for variety. Re-check before scheduling."
+  "next": "Index 100: new row. W50 (16 Dec 12:30) and W51 (21:00) are slate, but row 97-99 is already slate; IT posts on 16 Dec must open a non-slate row (charcoal or terra) and W50/W51 need re-timing/re-colouring decisions. Re-check before scheduling."
  }
 }
