@@ -358,6 +358,41 @@
    "folder": "2026-12-15-it-5-password-manager",
    "time": "23:00",
    "row": "slate"
+  },
+  {
+   "date": "2026-12-16",
+   "topic": "امتلاء مساحة حساب جوجل والبريد لا يستقبل",
+   "folder": "2026-12-16-it-1-google-storage-full",
+   "time": "10:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-16",
+   "topic": "موظف غادر الشركة: سحب الصلاحيات",
+   "folder": "2026-12-16-it-2-employee-offboarding",
+   "time": "14:30",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-16",
+   "topic": "حساب المسؤول والحساب العادي في ويندوز",
+   "folder": "2026-12-16-it-3-standard-account",
+   "time": "17:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-16",
+   "topic": "المزامنة ليست نسخة احتياطية",
+   "folder": "2026-12-16-it-4-sync-not-backup",
+   "time": "19:00",
+   "row": "slate"
+  },
+  {
+   "date": "2026-12-16",
+   "topic": "كلمة السر صحيحة والجهاز يرفضها",
+   "folder": "2026-12-16-it-5-password-refused",
+   "time": "23:00",
+   "row": "milky"
   }
  ],
  "stories": [
@@ -510,6 +545,21 @@
    "date": "2026-12-15",
    "time": "20:00",
    "q": "سماعة البلوتوث ما تقترن! شتسوي؟"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "11:00",
+   "q": "إيميلك وگف وما يوصله شي! تعرف ليش؟"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "16:00",
+   "q": "موظف ترك الشغل… بعده يگدر يدخل حسابات الشركة؟"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "20:00",
+   "q": "مسحت ملف من الدرايف بتلفونك… ينمسح من اللابتوب هم؟"
   }
  ],
  "grid": {
@@ -935,6 +985,48 @@
     "IT password manager",
     "slate",
     99
+   ],
+   [
+    "2026-12-16 10:00",
+    "IT google storage",
+    "charcoal",
+    100
+   ],
+   [
+    "2026-12-16 14:30",
+    "IT offboarding",
+    "charcoal",
+    101
+   ],
+   [
+    "2026-12-16 17:00",
+    "IT standard account",
+    "charcoal",
+    102
+   ],
+   [
+    "2026-12-16 18:00",
+    "W50 (moved from 12:30)",
+    "slate",
+    103
+   ],
+   [
+    "2026-12-16 19:00",
+    "IT sync not backup",
+    "slate",
+    104
+   ],
+   [
+    "2026-12-16 21:00",
+    "W51",
+    "slate",
+    105
+   ],
+   [
+    "2026-12-16 23:00",
+    "IT password refused",
+    "milky",
+    106
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -952,15 +1044,15 @@
    "W47 2026-12-14 21:00": "sage",
    "W48 2026-12-15 12:30": "sage",
    "W49 2026-12-15 21:00": "slate",
-   "W50 2026-12-16 12:30": "slate",
    "W51 2026-12-16 21:00": "slate",
    "W52 2026-12-17 12:30": "milky",
    "W53 2026-12-17 21:00": "milky",
    "W54 2026-12-18 12:30": "milky",
    "W55 2026-12-18 21:00": "terra",
    "W56 2026-12-19 12:30": "terra",
-   "W57 2026-12-19 21:00": "terra"
+   "W57 2026-12-19 21:00": "terra",
+   "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 100: new row. W50 (16 Dec 12:30) and W51 (21:00) are slate, but row 97-99 is already slate; IT posts on 16 Dec must open a non-slate row (charcoal or terra) and W50/W51 need re-timing/re-colouring decisions. Re-check before scheduling."
+  "next": "Index 107: open milky row 106-108. 17 Dec: IT1 10:00 must be milky (107) and W52 12:30 milky (108) completes it. Then W53 (21:00) and W54 (18 Dec 12:30) are milky too: a second milky row 109-111 would follow; consider IT 14:30/17:00 in another colour and placing W53 with W54 appropriately, or re-timing. Re-check before scheduling."
  }
 }
