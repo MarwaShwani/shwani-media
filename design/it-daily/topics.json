@@ -393,6 +393,41 @@
    "folder": "2026-12-16-it-5-password-refused",
    "time": "23:00",
    "row": "milky"
+  },
+  {
+   "date": "2026-12-17",
+   "topic": "الهاتف لا يظهر في الحاسوب عند التوصيل بالكيبل",
+   "folder": "2026-12-17-it-1-phone-usb",
+   "time": "10:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-17",
+   "topic": "رسالة أُرسلت بالخطأ: التراجع في Gmail",
+   "folder": "2026-12-17-it-2-undo-send",
+   "time": "14:30",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-17",
+   "topic": "من يتصل بشبكة الواي فاي عندك",
+   "folder": "2026-12-17-it-3-wifi-devices",
+   "time": "17:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-17",
+   "topic": "جرد أجهزة الشركة واشتراكاتها",
+   "folder": "2026-12-17-it-4-device-inventory",
+   "time": "19:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-17",
+   "topic": "الهاتف يشحن ببطء",
+   "folder": "2026-12-17-it-5-slow-charging",
+   "time": "23:00",
+   "row": "milky"
   }
  ],
  "stories": [
@@ -560,6 +595,21 @@
    "date": "2026-12-16",
    "time": "20:00",
    "q": "مسحت ملف من الدرايف بتلفونك… ينمسح من اللابتوب هم؟"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "11:00",
+   "q": "وصّلت تلفونك بالحاسبة وما ظهر شي! شنو أول شي تجرّبه؟"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "16:00",
+   "q": "دزّيت إيميل للشخص الغلط! شنو تسوي؟"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "20:00",
+   "q": "شكد جهاز متصل بالواي فاي مالتك هسه؟"
   }
  ],
  "grid": {
@@ -1027,6 +1077,48 @@
     "IT password refused",
     "milky",
     106
+   ],
+   [
+    "2026-12-17 10:00",
+    "IT phone usb",
+    "milky",
+    107
+   ],
+   [
+    "2026-12-17 12:30",
+    "W52",
+    "milky",
+    108
+   ],
+   [
+    "2026-12-17 14:30",
+    "IT undo send",
+    "teal",
+    109
+   ],
+   [
+    "2026-12-17 17:00",
+    "IT wifi devices",
+    "teal",
+    110
+   ],
+   [
+    "2026-12-17 19:00",
+    "IT device inventory",
+    "teal",
+    111
+   ],
+   [
+    "2026-12-17 21:00",
+    "W53",
+    "milky",
+    112
+   ],
+   [
+    "2026-12-17 23:00",
+    "IT slow charging",
+    "milky",
+    113
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1053,6 +1145,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 107: open milky row 106-108. 17 Dec: IT1 10:00 must be milky (107) and W52 12:30 milky (108) completes it. Then W53 (21:00) and W54 (18 Dec 12:30) are milky too: a second milky row 109-111 would follow; consider IT 14:30/17:00 in another colour and placing W53 with W54 appropriately, or re-timing. Re-check before scheduling."
+  "next": "Index 114: open milky row 112-114 (W53 + IT slow charging). 18 Dec: move W54 (milky, 12:30) to ~9:30 and make IT1 10:00 milky: W54=114 closes the row, IT1=115 opens a new row (not milky, not teal, e.g. sage/slate) with IT2/IT3. W55/W56/W57 are terra (19 Dec 12:30 W56, 21:00 W57, 18 Dec 21:00 W55): plan terra rows around them. Re-check before scheduling."
  }
 }
