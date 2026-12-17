@@ -428,6 +428,41 @@
    "folder": "2026-12-17-it-5-slow-charging",
    "time": "23:00",
    "row": "milky"
+  },
+  {
+   "date": "2026-12-18",
+   "topic": "القفل بجانب عنوان الموقع لا يعني أنه آمن",
+   "folder": "2026-12-18-it-1-padlock-https",
+   "time": "10:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-18",
+   "topic": "الرسائل المزعجة في البريد: الإبلاغ والحظر وإلغاء الاشتراك",
+   "folder": "2026-12-18-it-2-spam-mail",
+   "time": "14:30",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-18",
+   "topic": "الواي فاي 2.4 أم 5 جيجاهرتز",
+   "folder": "2026-12-18-it-3-wifi-2-4-vs-5",
+   "time": "17:00",
+   "row": "sage"
+  },
+  {
+   "date": "2026-12-18",
+   "topic": "مشاركة مجلد بين أجهزة المكتب في ويندوز",
+   "folder": "2026-12-18-it-4-share-folder",
+   "time": "19:00",
+   "row": "sage"
+  },
+  {
+   "date": "2026-12-18",
+   "topic": "اقفل الشاشة حين تغادر مكتبك: Win + L",
+   "folder": "2026-12-18-it-5-lock-screen",
+   "time": "23:00",
+   "row": "sage"
   }
  ],
  "stories": [
@@ -610,6 +645,21 @@
    "date": "2026-12-17",
    "time": "20:00",
    "q": "شكد جهاز متصل بالواي فاي مالتك هسه؟"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "11:00",
+   "q": "الموقع بيه قفل… يعني أكيد آمن؟"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "16:00",
+   "q": "بريدك مليان رسائل مزعجة! شنو تسوي؟"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "20:00",
+   "q": "تلفونك متصل بالواي فاي 2.4 لو 5؟"
   }
  ],
  "grid": {
@@ -1119,6 +1169,48 @@
     "IT slow charging",
     "milky",
     113
+   ],
+   [
+    "2026-12-18 09:30",
+    "W54 (moved from 12:30)",
+    "milky",
+    114
+   ],
+   [
+    "2026-12-18 10:00",
+    "IT padlock https",
+    "terra",
+    115
+   ],
+   [
+    "2026-12-18 14:30",
+    "IT spam mail",
+    "terra",
+    116
+   ],
+   [
+    "2026-12-18 15:30",
+    "W55 (moved from 21:00)",
+    "terra",
+    117
+   ],
+   [
+    "2026-12-18 17:00",
+    "IT wifi 2.4 vs 5",
+    "sage",
+    118
+   ],
+   [
+    "2026-12-18 19:00",
+    "IT share folder",
+    "sage",
+    119
+   ],
+   [
+    "2026-12-18 23:00",
+    "IT lock screen",
+    "sage",
+    120
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1145,6 +1237,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 114: open milky row 112-114 (W53 + IT slow charging). 18 Dec: move W54 (milky, 12:30) to ~9:30 and make IT1 10:00 milky: W54=114 closes the row, IT1=115 opens a new row (not milky, not teal, e.g. sage/slate) with IT2/IT3. W55/W56/W57 are terra (19 Dec 12:30 W56, 21:00 W57, 18 Dec 21:00 W55): plan terra rows around them. Re-check before scheduling."
+  "next": "Index 121: new terra row 121-123 for 19 Dec: IT1 10:00 terra (121), W56 terra 12:30 (122), move W57 (terra, 21:00) to ~14:00 as 123; then IT2-IT4 a new colour (not terra/sage), W-posts afterwards; re-check before scheduling. 18 Dec: W54 moved to 9:30, W55 moved to 15:30."
  }
 }
