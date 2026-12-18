@@ -463,6 +463,41 @@
    "folder": "2026-12-18-it-5-lock-screen",
    "time": "23:00",
    "row": "sage"
+  },
+  {
+   "date": "2026-12-19",
+   "topic": "الموقع يتصرف بغرابة: التحديث القوي ومسح الكاش",
+   "folder": "2026-12-19-it-1-clear-cache",
+   "time": "10:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-19",
+   "topic": "ساعة الجهاز الخاطئة وتحذير «اتصالك ليس خاصاً»",
+   "folder": "2026-12-19-it-2-wrong-clock",
+   "time": "14:30",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-19",
+   "topic": "النافذة الخاصة: ماذا تُخفي وماذا لا تُخفي",
+   "folder": "2026-12-19-it-3-private-window",
+   "time": "17:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-19",
+   "topic": "HDD أم SSD: نوع القرص في جهازك",
+   "folder": "2026-12-19-it-4-hdd-vs-ssd",
+   "time": "19:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-19",
+   "topic": "إشعارات المواقع المزعجة في المتصفح",
+   "folder": "2026-12-19-it-5-site-notifications",
+   "time": "23:00",
+   "row": "slate"
   }
  ],
  "stories": [
@@ -660,6 +695,21 @@
    "date": "2026-12-18",
    "time": "20:00",
    "q": "تلفونك متصل بالواي فاي 2.4 لو 5؟"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "11:00",
+   "q": "النافذة الخاصة تخفي نشاطك عن الكل؟"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "16:00",
+   "q": "لابتوبك قرصه HDD لو SSD؟"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "20:00",
+   "q": "طلعتلك «اتصالك مو خاص» بموقع تعرفه! شتسوي؟"
   }
  ],
  "grid": {
@@ -1211,6 +1261,48 @@
     "IT lock screen",
     "sage",
     120
+   ],
+   [
+    "2026-12-19 10:00",
+    "IT clear cache",
+    "terra",
+    121
+   ],
+   [
+    "2026-12-19 12:30",
+    "W56",
+    "terra",
+    122
+   ],
+   [
+    "2026-12-19 14:00",
+    "W57 (moved from 21:00)",
+    "terra",
+    123
+   ],
+   [
+    "2026-12-19 14:30",
+    "IT wrong clock",
+    "charcoal",
+    124
+   ],
+   [
+    "2026-12-19 17:00",
+    "IT private window",
+    "charcoal",
+    125
+   ],
+   [
+    "2026-12-19 19:00",
+    "IT hdd vs ssd",
+    "charcoal",
+    126
+   ],
+   [
+    "2026-12-19 23:00",
+    "IT site notifications",
+    "slate",
+    127
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1237,6 +1329,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 121: new terra row 121-123 for 19 Dec: IT1 10:00 terra (121), W56 terra 12:30 (122), move W57 (terra, 21:00) to ~14:00 as 123; then IT2-IT4 a new colour (not terra/sage), W-posts afterwards; re-check before scheduling. 18 Dec: W54 moved to 9:30, W55 moved to 15:30."
+  "next": "Index 128: row 127-129 slate opened by 19 Dec IT5 (23:00); 20 Dec has no weekly posts, so IT1 and IT2 (10:00, 14:30) slate complete it, then new rows of 3 in colours other than slate/charcoal/terra (e.g. teal, milky, sage); IT5 opens another row."
  }
 }
