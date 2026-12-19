@@ -498,6 +498,41 @@
    "folder": "2026-12-19-it-5-site-notifications",
    "time": "23:00",
    "row": "slate"
+  },
+  {
+   "date": "2026-12-20",
+   "topic": "سكب سائل على اللابتوب: أول الخطوات",
+   "folder": "2026-12-20-it-1-liquid-spill",
+   "time": "10:00",
+   "row": "slate"
+  },
+  {
+   "date": "2026-12-20",
+   "topic": "إرسال البريد لعدة عملاء بـ Bcc",
+   "folder": "2026-12-20-it-2-bcc-email",
+   "time": "14:30",
+   "row": "slate"
+  },
+  {
+   "date": "2026-12-20",
+   "topic": "نقطة اتصال الهاتف: 4 أمور قبل التشغيل",
+   "folder": "2026-12-20-it-3-phone-hotspot",
+   "time": "17:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-20",
+   "topic": "منع إضافتك إلى مجموعات واتساب المجهولة",
+   "folder": "2026-12-20-it-4-whatsapp-groups",
+   "time": "19:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-20",
+   "topic": "سجل الحافظة في ويندوز: Win + V",
+   "folder": "2026-12-20-it-5-clipboard-history",
+   "time": "23:00",
+   "row": "teal"
   }
  ],
  "stories": [
@@ -710,6 +745,21 @@
    "date": "2026-12-19",
    "time": "20:00",
    "q": "طلعتلك «اتصالك مو خاص» بموقع تعرفه! شتسوي؟"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "11:00",
+   "q": "انسكب چاي على لابتوبك! شنو أول شي تسويه؟"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:00",
+   "q": "دزّيت إيميل لعدّة زبائن! عناوينهم تحطها بـ To لو Bcc؟"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "20:00",
+   "q": "يضيفونك بكروبات واتساب ما تعرفها؟ تعرف تمنعهم؟"
   }
  ],
  "grid": {
@@ -1303,6 +1353,36 @@
     "IT site notifications",
     "slate",
     127
+   ],
+   [
+    "2026-12-20 10:00",
+    "IT liquid spill",
+    "slate",
+    128
+   ],
+   [
+    "2026-12-20 14:30",
+    "IT bcc",
+    "slate",
+    129
+   ],
+   [
+    "2026-12-20 17:00",
+    "IT hotspot",
+    "teal",
+    130
+   ],
+   [
+    "2026-12-20 19:00",
+    "IT whatsapp groups",
+    "teal",
+    131
+   ],
+   [
+    "2026-12-20 23:00",
+    "IT clipboard history",
+    "teal",
+    132
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1329,6 +1409,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 128: row 127-129 slate opened by 19 Dec IT5 (23:00); 20 Dec has no weekly posts, so IT1 and IT2 (10:00, 14:30) slate complete it, then new rows of 3 in colours other than slate/charcoal/terra (e.g. teal, milky, sage); IT5 opens another row."
+  "next": "Index 133: row 130-132 teal (20 Dec IT3-5) complete. 21 Dec: check Metricool for weekly posts; start a new row in a colour other than teal/slate/charcoal/terra (e.g. milky or sage); IT5 may open another row."
  }
 }
