@@ -568,6 +568,14 @@
    "folder": "2026-12-21-it-5-keyboard-language",
    "time": "23:00",
    "row": "sage"
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "القرص C ممتلئ: تفريغ المساحة في ويندوز",
+   "folder": "2026-12-22-it-0-disk-full",
+   "time": "10:00",
+   "row": "sage",
+   "note": "extra post by Marwa's request (20 Dec) to complete row 136-138; counts as 22 Dec IT1"
   }
  ],
  "stories": [
@@ -1463,6 +1471,12 @@
     "IT keyboard language",
     "sage",
     137
+   ],
+   [
+    "2026-12-22 10:00",
+    "IT disk full (extra, completes row)",
+    "sage",
+    138
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1489,6 +1503,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 138: row 133-135 milky (21 Dec IT1-3) complete; 136-137 sage (21 Dec IT4-5) open: 22 Dec IT1 (10:00) sage completes row 136-138. Check Metricool for weekly posts first; then new rows in a colour other than sage/milky/teal/slate (e.g. charcoal or terra)."
+  "next": "Index 139: row 136-138 sage is COMPLETE (21 Dec IT4+IT5 and the extra 22 Dec 10:00 'disk full' post, already scheduled by the Alien Burger thread; do NOT schedule another IT post at 22 Dec 10:00). Indexes 139-141 are reserved for Marwa's Alien Burger portfolio row (posts 58, 59, 60, charcoal, 22 Dec 12:30 / 13:00 / 13:30) which waits for her «موافق». Before scheduling 22 Dec: look in Metricool for posts 58-60. If they are scheduled, the 22 Dec IT posts are 4 (14:30, 17:00, 19:00, 23:00) starting at index 142, in a colour other than charcoal and sage. If they are NOT scheduled, keep the slots 12:30-13:30 free anyway (they may be approved later) and do the same 4 IT posts; when 58-60 get scheduled later the indexes are 139-141 and IT 142+."
  }
 }
