@@ -533,6 +533,41 @@
    "folder": "2026-12-20-it-5-clipboard-history",
    "time": "23:00",
    "row": "teal"
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "نسخ محادثات واتساب احتياطياً",
+   "folder": "2026-12-21-it-1-whatsapp-backup",
+   "time": "10:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "رموز الطوارئ بعد التحقق بخطوتين",
+   "folder": "2026-12-21-it-2-recovery-codes",
+   "time": "14:30",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "سجل الإصدارات: الرجوع لنسخة سابقة من المستند",
+   "folder": "2026-12-21-it-3-version-history",
+   "time": "17:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "اللابتوب موصول ولا يشحن",
+   "folder": "2026-12-21-it-4-laptop-not-charging",
+   "time": "19:00",
+   "row": "sage"
+  },
+  {
+   "date": "2026-12-21",
+   "topic": "تبديل لغة الكتابة: Win + Space",
+   "folder": "2026-12-21-it-5-keyboard-language",
+   "time": "23:00",
+   "row": "sage"
   }
  ],
  "stories": [
@@ -760,6 +795,21 @@
    "date": "2026-12-20",
    "time": "20:00",
    "q": "يضيفونك بكروبات واتساب ما تعرفها؟ تعرف تمنعهم؟"
+  },
+  {
+   "date": "2026-12-21",
+   "time": "11:00",
+   "q": "محادثات واتسابك المهمة، عدك نسخة احتياطية منها؟"
+  },
+  {
+   "date": "2026-12-21",
+   "time": "16:00",
+   "q": "فعّلت التحقق بخطوتين وضاع تلفونك! شنو ينقذك؟"
+  },
+  {
+   "date": "2026-12-21",
+   "time": "20:00",
+   "q": "اللابتوب موصول بالشاحن وما يشحن! شنو أول شي تسويه؟"
   }
  ],
  "grid": {
@@ -1383,6 +1433,36 @@
     "IT clipboard history",
     "teal",
     132
+   ],
+   [
+    "2026-12-21 10:00",
+    "IT whatsapp backup",
+    "milky",
+    133
+   ],
+   [
+    "2026-12-21 14:30",
+    "IT recovery codes",
+    "milky",
+    134
+   ],
+   [
+    "2026-12-21 17:00",
+    "IT version history",
+    "milky",
+    135
+   ],
+   [
+    "2026-12-21 19:00",
+    "IT laptop not charging",
+    "sage",
+    136
+   ],
+   [
+    "2026-12-21 23:00",
+    "IT keyboard language",
+    "sage",
+    137
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1409,6 +1489,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 133: row 130-132 teal (20 Dec IT3-5) complete. 21 Dec: check Metricool for weekly posts; start a new row in a colour other than teal/slate/charcoal/terra (e.g. milky or sage); IT5 may open another row."
+  "next": "Index 138: row 133-135 milky (21 Dec IT1-3) complete; 136-137 sage (21 Dec IT4-5) open: 22 Dec IT1 (10:00) sage completes row 136-138. Check Metricool for weekly posts first; then new rows in a colour other than sage/milky/teal/slate (e.g. charcoal or terra)."
  }
 }
