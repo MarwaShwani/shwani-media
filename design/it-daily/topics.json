@@ -1564,10 +1564,16 @@
     145
    ],
    [
+    "2026-12-22 21:30",
+    "W62 reel: ترێند بە ستایلی شوانی (Sorani rap)",
+    "slate",
+    146
+   ],
+   [
     "2026-12-22 23:00",
     "IT تكبير وتصغير الصفحة في المتصفح: Ctrl + / -",
     "slate",
-    146
+    147
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1594,6 +1600,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 147: row 145-147 slate is OPEN (22 Dec 21:00 rap reel = 145, 23:00 browser zoom = 146). 23 Dec order: IT1 (10:00) slate = 147; IT2-IT4 (14:30, 17:00, 19:00) one colour, milky/sage/teal = 148-150; 21:00 W62 Sorani rap reel slate = 151 (ALREADY SCHEDULED); IT5 (23:00) slate = 152; 24 Dec first post slate = 153. 22 Dec Alien Burger 58-60 = 139-141 charcoal; 142-144 terra."
+  "next": "Index 148: row 145-147 slate is COMPLETE (22 Dec 21:00 Arabic rap reel = 145, 21:30 W62 Sorani rap reel = 146, 23:00 browser zoom = 147). 23 Dec IT1 opens a new row: whole rows of 3 in milky/sage/teal (not slate, terra or charcoal). Nothing may be scheduled between 21:00 and 21:30 on 22 Dec. 22 Dec Alien Burger 58-60 = 139-141 charcoal; 142-144 terra."
  }
 }
