@@ -1558,10 +1558,16 @@
     144
    ],
    [
+    "2026-12-22 21:00",
+    "W61 reel: الترند على طريقة شواني (راب)",
+    "slate",
+    145
+   ],
+   [
     "2026-12-22 23:00",
     "IT تكبير وتصغير الصفحة في المتصفح: Ctrl + / -",
     "slate",
-    145
+    146
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1588,6 +1594,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 146: row 145-147 slate is OPEN (22 Dec 23:00 browser zoom = 145). 23 Dec IT1+IT2 must be slate (146, 147), then whole rows of 3 in a colour other than slate, terra and charcoal (milky/sage/teal/slate-excluded). 22 Dec Alien Burger 58-60 = 139-141 charcoal; 142-144 terra."
+  "next": "Index 147: row 145-147 slate is OPEN (22 Dec 21:00 rap reel = 145, 23:00 browser zoom = 146). 23 Dec IT1 must be slate (147), then whole rows of 3 in a colour other than slate, terra and charcoal (milky/sage/teal). 22 Dec Alien Burger 58-60 = 139-141 charcoal; 142-144 terra."
  }
 }
