@@ -5,3 +5,4 @@
 الأصوات: ElevenLabs v4، صاحب المحل Abo Al-Ror `RQPiaJ6zg8nABMbn4zn1`، موظف شواني Ahmed Muhammed `KvjjUiySdVuOZkGn7UQF`.
 «شْواني» بسكون الشين دائماً: تُكتب للمولّد `/ʃwaːni/`. توقيت المولّد يتأخر عن أول حرف بعد السكتة، والسكربت يرجع لبداية الصوت الحقيقية.
 نسخة جيميناي القصيرة (45 ث): `python3 audio.py g` ثم `bash render.sh g out.mp4`، والأصلية (70 ث) بدون `g`.
+نسخة الراب السوراني (49 ث، 78 نبضة): `python3 audio.py k` ثم `bash render.sh k out.mp4` وغلافها `node cover.js out.png k`. Alexandria ناقصها ێ ۆ ڕ ڵ ە، و`kufont.py` يضيفها من رسم الخط نفسه ← `fonts/shwani-kurdish-700.woff`. النص الكردي يُكتب للمولّد بحروفه مع `[strong Kurdish Sorani accent]`، وScribe يتعرّف عليه (ckb).
