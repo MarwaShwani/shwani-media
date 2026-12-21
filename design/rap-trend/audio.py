@@ -1,14 +1,27 @@
 """راب شواني: يركّب الأصوات على إيقاع 84 نبضة ويؤلف الموسيقى (كلها مولّدة هنا، بلا حقوق لأحد)."""
 import sys, json, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
-SR=44100; BPM=84; B=60/BPM; BAR=4*B; G='g' in sys.argv      # python3 audio.py g ← النسخة القصيرة حسب مراجعة جيميناي
-RB,CB=(5,13) if G else (13,21); LB=14.5 if G else 23.; TOTAL=round(LB*BAR+4.3,1); X='-g' if G else ''
+SR=44100; KU='k' in sys.argv; BPM=78 if KU else 84; B=60/BPM; BAR=4*B; G='g' in sys.argv or KU      # python3 audio.py k ← نسخة الراب السوراني، python3 audio.py g ← النسخة القصيرة حسب مراجعة جيميناي
+RB,CB=(5,13) if G else (13,21); LB=14.5 if G else 23.; TOTAL=round(LB*BAR+4.3,1); X='-k' if KU else '-g' if G else ''
 N=int(TOTAL*SR); rng=np.random.default_rng(7)
 def load(n):
     subprocess.run(['ffmpeg','-v','error','-y','-i',f'vo-src/{n}.mp3','-ac','1','-ar',str(SR),f'/tmp/{n}.wav'],check=True)
     return sf.read(f'/tmp/{n}.wav')[0]
-SRC={n:load(n) for n in('en','ir','rap1','rap2','rap3','own1','own2','emp1','emp2')}
+SRC={n:load(n) for n in('en','ir','rap1','rap2','rap3','own1','own2','emp1','emp2')+(('ken1','kir1','krap1','krap2','krap3') if KU else ())}
 TT=json.load(open('vo-src/words.json'))   # توقيت كلمات التسجيلات الجديدة
+def tighten(k,keep=.07):         # السوراني أطول مقاطعاً: نقصّر سكتات الفواصل داخل الجملة بدل تسريع الكلام
+    x=SRC[k]; n=int(.01*SR); q=np.array([np.sqrt((x[i:i+n]**2).mean()) for i in range(0,len(x)-n,n)])<.006; cuts=[]; w=TT[k]
+    for a,c in zip(w,w[1:]):
+        if a[0][-1] not in '،؟:': continue
+        i=int(a[2]*100)-12; e=int(c[1]*100)+6; run=best=0
+        for j in range(i,e):
+            run=run+1 if q[j] else 0
+            if run>best: best,z=run,j+1
+        if best*.01>keep+.02: cuts.append(((z-best)*.01+keep/2,z*.01-keep/2))
+    f=lambda t:t-sum(max(0,min(t,b)-a) for a,b in cuts)
+    out=[];p=0
+    for a,b in cuts: out.append(fade(x[int(p*SR):int(a*SR)],.002,.004)); p=b
+    SRC[k]=np.concatenate(out+[x[int(p*SR):]]); TT[k]=[[n,f(a),f(c)] for n,a,c in w]; print(k,'سكتات مقصّرة',len(cuts),round(sum(b-a for a,b in cuts),2))
 def bp(x,lo=None,hi=None,o=2):
     if lo: x=sosfilt(butter(o,lo,'hp',fs=SR,output='sos'),x)
     if hi: x=sosfilt(butter(o,hi,'lp',fs=SR,output='sos'),x)
@@ -20,6 +33,7 @@ def stretch(x,r):               # r = نسبة الطول الجديد
     return sf.read(f'/tmp/o{X}.wav')[0]
 def fade(x,a=.006,b=.03):
     x=x.copy();a=int(a*SR);b=int(b*SR);x[:a]*=np.linspace(0,1,a);x[-b:]*=np.linspace(1,0,b);return x
+if KU: [tighten(k) for k in('krap1','krap2','krap3')]
 vox=np.zeros(N); W=[]; SPAN=[]   # W: توقيت كل كلمة على الشاشة، SPAN: مدى كل جملة
 def put(buf,x,t,g=1):
     i=int(t*SR)
@@ -39,11 +53,11 @@ def line(src,who,kind,words,t,end,anchor=None,at=None,pre=.05,squeeze=1,lo=.9):
     w0=words[0][1]; lim=max(0,w0-.42)
     while w0>lim and max(e(w0-.01),e(w0-.02),e(w0-.03))>.004: w0-=.01
     words=[(words[0][0],w0,max(words[0][2],w0+.12))]+words[1:]; pre=.02; s=max(w0-pre,0); r=squeeze
-    lim=end+(0 if src in('en','ir') else .2)
+    lim=end+(0 if src in('en','ir','ken1','kir1') else .2)
     while end<lim and e(end)>.006: end+=.01
-    if src[:3]=='rap' and end>=lim-.001 and lim>words[-1][2]+.1:                  # ماكو سكتة: نقص عند أهدأ نقطة حتى لا تدخل بداية الجملة التالية
+    if 'rap' in src and end>=lim-.001 and lim>words[-1][2]+.1:                  # ماكو سكتة: نقص عند أهدأ نقطة حتى لا تدخل بداية الجملة التالية
         end=min(np.arange(words[-1][2]+.02,lim,.01),key=e)
-    if anchor is not None: r=float(np.clip((at-t)/(words[anchor][1]-w0),lo,1.12)); t=at-(words[anchor][1]-w0)*r
+    if anchor is not None: r=float(np.clip((at-t)/(words[anchor][1]-w0),lo,1.02 if KU else 1.12)); t=at-(words[anchor][1]-w0)*r
     y=stretch(x[int(s*SR):int(end*SR)],r); f=lambda q:(q-s)*r
     y=fade(level(y,[(f(a),f(c)) for _,a,c in words]),.004,.04); t0=t-(w0-s)*r; put(vox,y,t0)
     e=np.nonzero(np.abs(y)>.012)[0]; SPAN.append((kind,words[0][0],t0+e[0]/SR,t0+e[-1]/SR,round(r,2)))
@@ -51,9 +65,21 @@ def line(src,who,kind,words,t,end,anchor=None,at=None,pre=.05,squeeze=1,lo=.9):
 b=lambda bar,beat=0: bar*BAR+beat*B
 OWN,EMP='own2','emp1'; TAKE=['rap3','rap3','rap3','rap3','rap3','rap2','rap3','rap3']   # أفضل محاولة لكل جملة
 # ---- 1) سؤال وجواب
-line('en','A','q',[('Iraqi',.08,.56),('is',.64,.72),('easy,',.88,1.08),('right?',1.12,1.4)],b(0)+.06,1.62)
-line('ir','R','a',[('إي،',.213,.52),('كُلِّش',.64,1.0),('سَهِل!',1.04,1.64)],b(0,2.32),1.82)
-if G:
+if KU:
+    E,I=TT['ken1'],TT['kir1']; Q=lambda a,z,names=None:[(n,w[1],w[2]) for n,w in zip(names or [w[0] for w in E[a:z]],E[a:z])]
+    line('ken1','A','q',Q(0,4,['Kurdish','is','easy,','right?']),b(0)+.04,E[3][2]+.1)
+    line('kir1','R','a',[(n,w[1],w[2]) for n,w in zip(('ئەرێ،','زۆر','ئاسانە!'),I)],b(0,2.5),I[2][2]+.05)
+    line('ken1','A','q',Q(4,11,['How','do','you','say','“tomorrow”','in','Kurdish?']),b(1,.85),E[10][2]+.1)
+    cards=[]
+    for bar,(v,en,ir,k,q) in zip((2,3,4),((0,'Tomorrow','سبەی!',3,None),(2,'Now','ئێستا!',4,11),(5,'Done','تەواو!',5,12))):
+        if q: line('ken1','A','qw',Q(q,q+1),b(bar-1,2),E[q][2]+.1)
+        w=I[k]; line('kir1','R','aw',[(ir,w[1],w[2]-.1)],b(bar),w[2]+.05); cards.append(dict(v=v,en=en,ir=ir,t0=b(bar-1,2),ta=b(bar)))
+    line('ken1','A','q',Q(13,17,['Okay,',"let's",'try','this!']),b(4,1.2),E[16][2])
+else:
+    line('en','A','q',[('Iraqi',.08,.56),('is',.64,.72),('easy,',.88,1.08),('right?',1.12,1.4)],b(0)+.06,1.62)
+    line('ir','R','a',[('إي،',.213,.52),('كُلِّش',.64,1.0),('سَهِل!',1.04,1.64)],b(0,2.32),1.82)
+if KU: pass
+elif G:
     line('en','A','q',[('How',2.304,2.32),('do',2.4,2.44),('you',2.48,2.56),('say',2.64,2.88),('“tomorrow”',3.04,3.64),('in',3.68,3.76),('Iraqi?',3.96,4.56)],b(1,.5),4.8)
     cards=[]
     for bar,(v,en,ir,s,e,q) in zip((2,3,4),((0,'Tomorrow','باچِر!',2.096,2.78,None),(2,'Now','هَسَّه!',4.112,4.8,[('Now?',6.88,7.2),7.6]),(5,'Done','خِلَص!',6.96,7.5,[('Done?',9.696,9.84),10.2]))):
@@ -86,19 +112,22 @@ else:
 # ---- 3) الراب العراقي: القافية قريبة من الضربة الرابعة، وكل جملة تنتهي قبل بداية التالية
 R=['كِل يُوم أَگُول باچِر، وآني تَعبان!','مَحَلّي بَلا شِعار، والباب عِريان!','هْوايَه أَفكار بْراسي، وآني حَيران!','دَزّيت لِـ شْواني هَسَّه، حْچيت اللي چان!',
 'گالَوا: سَهلَة عْيوني، خَلّيك فَرحان!','شِعار، وهَوِيَّة، ومَوقِع، شُغُل فَنّان!','خِلَص! صار المَحَل أَحلى دُكّان!','لَو عِندَك فِكرَة، شْواني العِنوان!']
+if KU:
+    R=['هەموو ڕۆژێ ئەڵێم سبەی، هیلاک و شەکەتی ژیان!','دوکانم بێ لۆگۆیە، دەرگای ڕووت و بێ نیشان!','بیرۆکە زۆرە لە سەرمدا، ماومەتەوە حەیران!','نامەم نارد بۆ شوانی، هەموویم باس کرد بۆیان!',
+    'وتیان: ئاسانە کاکە، دڵخۆش بە و شادمان!','لۆگۆ و براند و وێبسایت، کاری هونەرمەندان!','تەواو! دوکانەکەم بوو بە جوانترین دوکان!','بیرۆکەت هەیە؟ شوانی ناونیشان!']; TAKE=['krap2']*8
 R=[r.split(' ') for r in R]; pos=0
 for i,r in enumerate(R):
     k=TAKE[i]; w=TT[k][pos:pos+len(r)]; pos+=len(r)
     ws=[(n,a,c) for n,(_,a,c) in zip(r,w)]
-    if i==3: ws=ws[:1]+[('لِشْواني',ws[1][1],ws[2][2])]+ws[3:]      # «لِـ» مع الاسم كلمة واحدة على الشاشة
-    line(k,'A','rap',ws,b(RB+i),ws[-1][2]+.09,len(ws)-1,b(RB+i,2.75),lo=.97 if i==3 else .9)
+    if i==3 and not KU: ws=ws[:1]+[('لِشْواني',ws[1][1],ws[2][2])]+ws[3:]      # «لِـ» مع الاسم كلمة واحدة على الشاشة
+    line(k,'A','rap',ws,b(RB+i),ws[-1][2]+.09,len(ws)-1,b(RB+i,(2.4 if i==7 else 3) if KU else 2.75),lo=.88 if KU else .97 if i==3 else .9)
 # ---- 4) الهتاف: صاحب المحل ثم الموظف بالتناوب، بلا صوتين فوق بعض
 for i,(k,n) in enumerate(((OWN,5),(EMP,0),(OWN,7),(EMP,2))[:3 if G else 4]):
     _,a,c=[x for x in TT[k] if k==OWN or 'ʃ' in x[0]][n]
-    line(k,'AR'[i%2],'chant',[('شْواني!',a,min(c,a+.8))],b(CB+i//2,2*(i%2)+.12),min(c,a+.95),pre=.13)
+    line(k,'AR'[i%2],'chant',[('شوانی!' if KU else 'شْواني!',a,min(c,a+.8))],b(CB+i//2,2*(i%2)+.12),min(c,a+.95),pre=.13)
 SPAN.sort(key=lambda q:q[2])
 for p,q in zip(SPAN,SPAN[1:]+[None]): print(p[0],p[1],'%.2f–%.2f'%p[2:4],'x',p[4],'فراغ',round(q[2]-p[3],2) if q else '')
-json.dump(dict(g=G,rb=b(RB),cb=b(CB),lb=b(LB),ok=round(b(4,1.75) if G else b(7,1.7),3),bpm=BPM,total=TOTAL,lines=W,cards=cards),open(f'timing{X}.json','w'),ensure_ascii=False,indent=1)
+json.dump(dict(g=G,k=KU,rb=b(RB),cb=b(CB),lb=b(LB),ok=round(b(4,1.2) if KU else b(4,1.75) if G else b(7,1.7),3),bpm=BPM,total=TOTAL,lines=W,cards=cards),open(f'timing{X}.json','w'),ensure_ascii=False,indent=1)
 # ---- الموسيقى
 M=np.zeros(N); L=np.zeros(N); 
 env=lambda n,d:np.exp(-np.arange(n)/SR/d)
