@@ -33,10 +33,16 @@ def level(y,ws):                 # يوازن كل كلمة على حدة: ال�
     return y*np.convolve(np.pad(G,k,'edge'),np.ones(k)/k,'same')[k:-k]
 def line(src,who,kind,words,t,end,anchor=None,at=None,pre=.05,squeeze=1):
     """words=[(نص,بداية,نهاية)]؛ anchor رقم الكلمة التي يجب أن تقع على اللحظة at. الجملة كلها تتمدد بنسبة واحدة فلا يتغير نطقها فجأة"""
-    x=SRC[src]; w0=words[0][1]; s=max(w0-pre,0); r=squeeze
+    # توقيت المولّد يتأخر 0.15–0.3 ثانية عن أول حرف بعد السكتة، فنرجع لبداية الصوت الحقيقية حتى لا يُقص الحرف الأول
+    x=SRC[src]; h=int(.01*SR); e=lambda q:np.sqrt((x[max(0,int(q*SR)):max(0,int(q*SR))+h]**2).mean()) if 0<q<len(x)/SR-.02 else 0
+    w0=words[0][1]; lim=max(0,w0-.42)
+    while w0>lim and max(e(w0-.01),e(w0-.02),e(w0-.03))>.004: w0-=.01
+    words=[(words[0][0],w0,max(words[0][2],w0+.12))]+words[1:]; pre=.02; s=max(w0-pre,0); r=squeeze
+    lim=end+(0 if src in('en','ir') else .2)
+    while end<lim and e(end)>.006: end+=.01
     if anchor is not None: r=float(np.clip((at-t)/(words[anchor][1]-w0),.9,1.12)); t=at-(words[anchor][1]-w0)*r
     y=stretch(x[int(s*SR):int(end*SR)],r); f=lambda q:(q-s)*r
-    y=fade(level(y,[(f(a),f(c)) for _,a,c in words]),.012 if pre<.1 else .03,.05); t0=t-(w0-s)*r; put(vox,y,t0)
+    y=fade(level(y,[(f(a),f(c)) for _,a,c in words]),.004,.04); t0=t-(w0-s)*r; put(vox,y,t0)
     e=np.nonzero(np.abs(y)>.012)[0]; SPAN.append((kind,words[0][0],t0+e[0]/SR,t0+e[-1]/SR,round(r,2)))
     W.append(dict(who=who,kind=kind,t=round(t,3),words=[[w,round(t0+f(a),3),round(t0+f(c),3)] for w,a,c in words]))
 b=lambda bar,beat=0: bar*BAR+beat*B
@@ -80,7 +86,7 @@ for i,(k,n) in enumerate(((OWN,5),(EMP,0),(OWN,7),(EMP,2))):
     line(k,'AR'[i%2],'chant',[('شْواني!',a,min(c,a+.8))],b(21+i//2,2*(i%2)+.12),min(c,a+.95),pre=.13)
 SPAN.sort(key=lambda q:q[2])
 for p,q in zip(SPAN,SPAN[1:]+[None]): print(p[0],p[1],'%.2f–%.2f'%p[2:4],'x',p[4],'فراغ',round(q[2]-p[3],2) if q else '')
-json.dump(dict(bpm=BPM,total=TOTAL,lines=W,cards=cards),open('timing.json','w'),ensure_ascii=False,indent=1)
+json.dump(dict(ok=round(b(7,1.7),3),bpm=BPM,total=TOTAL,lines=W,cards=cards),open('timing.json','w'),ensure_ascii=False,indent=1)
 # ---- الموسيقى
 M=np.zeros(N); L=np.zeros(N); 
 env=lambda n,d:np.exp(-np.arange(n)/SR/d)
