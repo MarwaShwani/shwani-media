@@ -576,6 +576,34 @@
    "time": "10:00",
    "row": "sage",
    "note": "extra post by Marwa's request (20 Dec) to complete row 136-138; counts as 22 Dec IT1"
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "مفتاح المرور Passkey بدل كلمة السر",
+   "folder": "2026-12-22-it-1-passkeys",
+   "time": "14:30",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "تحديث تطبيقات الهاتف",
+   "folder": "2026-12-22-it-2-phone-app-updates",
+   "time": "17:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "الفلاشة لا تظهر في الحاسوب",
+   "folder": "2026-12-22-it-3-flash-drive-missing",
+   "time": "19:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-22",
+   "topic": "تكبير وتصغير الصفحة في المتصفح: Ctrl + / -",
+   "folder": "2026-12-22-it-4-browser-zoom",
+   "time": "23:00",
+   "row": "slate"
   }
  ],
  "stories": [
@@ -818,6 +846,21 @@
    "date": "2026-12-21",
    "time": "20:00",
    "q": "اللابتوب موصول بالشاحن وما يشحن! شنو أول شي تسويه؟"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "11:00",
+   "q": "القرص C مالتك شكد باقي فارغ؟"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "16:00",
+   "q": "سمعت بمفتاح المرور؟ شنو يسوي؟"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "20:00",
+   "q": "فلاشتك ما تظهر بالحاسبة! شنو أول شي تجرّبه؟"
   }
  ],
  "grid": {
@@ -1477,6 +1520,48 @@
     "IT disk full (extra, completes row)",
     "sage",
     138
+   ],
+   [
+    "2026-12-22 12:30",
+    "Alien Burger 58",
+    "charcoal",
+    139
+   ],
+   [
+    "2026-12-22 13:00",
+    "Alien Burger 59",
+    "charcoal",
+    140
+   ],
+   [
+    "2026-12-22 13:30",
+    "Alien Burger 60",
+    "charcoal",
+    141
+   ],
+   [
+    "2026-12-22 14:30",
+    "IT مفتاح المرور Passkey بدل كلمة السر",
+    "terra",
+    142
+   ],
+   [
+    "2026-12-22 17:00",
+    "IT تحديث تطبيقات الهاتف",
+    "terra",
+    143
+   ],
+   [
+    "2026-12-22 19:00",
+    "IT الفلاشة لا تظهر في الحاسوب",
+    "terra",
+    144
+   ],
+   [
+    "2026-12-22 23:00",
+    "IT تكبير وتصغير الصفحة في المتصفح: Ctrl + / -",
+    "slate",
+    145
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1503,6 +1588,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 139: row 136-138 sage is COMPLETE (21 Dec IT4+IT5 and the extra 22 Dec 10:00 'disk full' post, already scheduled by the Alien Burger thread; do NOT schedule another IT post at 22 Dec 10:00). Indexes 139-141 are reserved for Marwa's Alien Burger portfolio row (posts 58, 59, 60, charcoal, 22 Dec 12:30 / 13:00 / 13:30) which waits for her «موافق». Before scheduling 22 Dec: look in Metricool for posts 58-60. If they are scheduled, the 22 Dec IT posts are 4 (14:30, 17:00, 19:00, 23:00) starting at index 142, in a colour other than charcoal and sage. If they are NOT scheduled, keep the slots 12:30-13:30 free anyway (they may be approved later) and do the same 4 IT posts; when 58-60 get scheduled later the indexes are 139-141 and IT 142+."
+  "next": "Index 146: row 145-147 slate is OPEN (22 Dec 23:00 browser zoom = 145). 23 Dec IT1+IT2 must be slate (146, 147), then whole rows of 3 in a colour other than slate, terra and charcoal (milky/sage/teal/slate-excluded). 22 Dec Alien Burger 58-60 = 139-141 charcoal; 142-144 terra."
  }
 }
