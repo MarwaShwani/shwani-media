@@ -77,7 +77,7 @@ const V=[
 (t,u)=>vign('url(#sky)',palm(140,1270,300)+palm(945,1270,260)+floor(1268,'#d3a873')+shop(540,1272,1.18,1,t)+(u>.42?g(`translate(868 905) scale(${pop((u-.42)*4)})`,check(0,0,1.2)):'')+(u>.42?sparks(t,540,960,410,10):''))];
 // ---- مشاهد الراب
 const room=(wall,s)=>vign(wall,floor(1270)+rug(180,1310,720,90,9)+s);
-const EN=['Every day I say “tomorrow”, and I’m tired!','My shop has no logo, just a bare door!','So many ideas, my head is spinning!','I messaged Shwani and told them the story!','They said: easy, just be happy!','Logo, identity, website: a real artist’s work!','Done! Now it’s the best shop around!','Got an idea? Shwani is the address!'];
+const EN=['Every day I say “tomorrow”, and I’m tired!','My shop has no logo, just a bare door!','So many ideas, my head is spinning!','I messaged SHWANI and told them the story!','They said: easy, just be happy!','Logo, identity, website: a real artist’s work!','Done! Now it’s the best shop around!','Got an idea? SHWANI is the address!'];
 const RS=[
 (t,u,m)=>room('#ecd0a8',card(735,850,270,300,C.cream,0,r(-135,-150,270,72,16,C.terra)+txt(0,-98,'اليوم',44,C.char)+txt(0,62,'باچِر',84,C.char))+[0,1,2].map(i=>{let a=cl(u*3.2-i*.9);return a>0&&a<1?card(735-a*330,850+a*a*420,270,300,C.cream,-a*75,r(-135,-150,270,72,16,C.must)+txt(0,62,'باچِر',84,C.char)):''}).join('')+owner({t,x:370,y:1240,s:1.08,sit:0,m,mood:'sad',tilt:-7,L:[-86,-60],R:[66,-196]})),
 (t,u,m)=>vign('url(#sky)',palm(150,1240,280)+floor(1238,'#d3a873')+shop(655,1240,1.08,0,t)+owner({t,x:318,y:1262,s:.94,sit:0,m,mood:'sad',R:[136,-222],L:[-100,-70],look:8})+line(`M${862+S(u*9)*20} ${900+u*250}q20 -12 34 6q-10 18 -34 -6`,'#7a5a34',5)),
