@@ -1,10 +1,11 @@
 """فحص وضوح الصوت: مستوى كل كلمة، وفرق الكلام عن الموسيقى أثناء الكلام."""
-import json,numpy as np,soundfile as sf
+import sys,json,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt
-v,sr=sf.read('/tmp/vox.wav'); m,_=sf.read('/tmp/mus.wav'); v=v*1.25
+X='-g' if 'g' in sys.argv else ''
+v,sr=sf.read(f'/tmp/vox{X}.wav'); m,_=sf.read(f'/tmp/mus{X}.wav'); v=v*1.25
 bp=lambda x:sosfilt(butter(2,(300,4000),'bp',fs=sr,output='sos'),x)
 vb,mb=bp(v),bp(m); db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); L=[];S=[]
-for l in json.load(open('timing.json'))['lines']:
+for l in json.load(open(f'timing{X}.json'))['lines']:
     for w,a,c in l['words']:
         if c-a<.05: continue
         i,j=int(a*sr),int(c*sr); L.append((db(v[i:j]),w,round(a,2))); S.append((db(vb[i:j])-db(mb[i:j]),w,round(a,2)))
