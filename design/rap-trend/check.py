@@ -1,7 +1,7 @@
 """فحص وضوح الصوت: مستوى كل كلمة، وفرق الكلام عن الموسيقى أثناء الكلام."""
 import sys,json,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt
-X='-kl' if 'kl' in sys.argv else '-l' if 'l' in sys.argv else '-k' if 'k' in sys.argv else '-g' if 'g' in sys.argv else ''
+X='-'+sys.argv[1] if len(sys.argv)>1 else ''
 v,sr=sf.read(f'/tmp/vox{X}.wav'); m,_=sf.read(f'/tmp/mus{X}.wav'); v=v*1.25
 bp=lambda x:sosfilt(butter(2,(300,4000),'bp',fs=sr,output='sos'),x)
 vb,mb=bp(v),bp(m); db=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); L=[];S=[]
