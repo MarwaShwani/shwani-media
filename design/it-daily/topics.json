@@ -604,6 +604,41 @@
    "folder": "2026-12-22-it-4-browser-zoom",
    "time": "23:00",
    "row": "slate"
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "إعادة تشغيل الراوتر وضبط المصنع: الفرق",
+   "folder": "2026-12-23-it-1-router-restart-reset",
+   "time": "10:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "الرد التلقائي في Gmail عند الإجازة",
+   "folder": "2026-12-23-it-2-gmail-out-of-office",
+   "time": "14:30",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "رمز قفل الشريحة SIM PIN",
+   "folder": "2026-12-23-it-3-sim-pin",
+   "time": "17:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "الفأرة اللاسلكية لا تعمل",
+   "folder": "2026-12-23-it-4-wireless-mouse",
+   "time": "19:00",
+   "row": "sage"
+  },
+  {
+   "date": "2026-12-23",
+   "topic": "الإضاءة الليلية في ويندوز Night light",
+   "folder": "2026-12-23-it-5-night-light",
+   "time": "23:00",
+   "row": "sage"
   }
  ],
  "stories": [
@@ -861,6 +896,21 @@
    "date": "2026-12-22",
    "time": "20:00",
    "q": "فلاشتك ما تظهر بالحاسبة! شنو أول شي تجرّبه؟"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "11:00",
+   "q": "الإنترنت وگف! شنو أول شي تسويه؟"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "16:00",
+   "q": "شريحة تلفونك مقفولة برمز؟"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "20:00",
+   "q": "الماوس وگف! شنو أول شي تفحصه؟"
   }
  ],
  "grid": {
@@ -1574,6 +1624,36 @@
     "IT تكبير وتصغير الصفحة في المتصفح: Ctrl + / -",
     "slate",
     147
+   ],
+   [
+    "2026-12-23 10:00",
+    "IT إعادة تشغيل الراوتر وضبط المصنع: الفرق",
+    "milky",
+    148
+   ],
+   [
+    "2026-12-23 14:30",
+    "IT الرد التلقائي في Gmail عند الإجازة",
+    "milky",
+    149
+   ],
+   [
+    "2026-12-23 17:00",
+    "IT رمز قفل الشريحة SIM PIN",
+    "milky",
+    150
+   ],
+   [
+    "2026-12-23 19:00",
+    "IT الفأرة اللاسلكية لا تعمل",
+    "sage",
+    151
+   ],
+   [
+    "2026-12-23 23:00",
+    "IT الإضاءة الليلية في ويندوز Night light",
+    "sage",
+    152
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1600,6 +1680,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 148: row 145-147 slate is COMPLETE (22 Dec 21:00 Arabic rap reel = 145, 21:30 W62 Sorani rap reel = 146, 23:00 browser zoom = 147). 23 Dec IT1 opens a new row: whole rows of 3 in milky/sage/teal (not slate, terra or charcoal). Nothing may be scheduled between 21:00 and 21:30 on 22 Dec. 22 Dec Alien Burger 58-60 = 139-141 charcoal; 142-144 terra."
+  "next": "Index 153: row 151-153 is sage and has 2 (151, 152); 24 Dec IT1 (10:00) must be sage to complete it. Then open rows in other colours (not sage, milky or slate): teal, terra or charcoal."
  }
 }
