@@ -639,6 +639,41 @@
    "folder": "2026-12-23-it-5-night-light",
    "time": "23:00",
    "row": "sage"
+  },
+  {
+   "date": "2026-12-24",
+   "topic": "المتصل الذي يطلب التحكم بحاسوبك عن بُعد",
+   "folder": "2026-12-24-it-1-remote-access-scam",
+   "time": "10:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-24",
+   "topic": "تقرير بطارية اللابتوب powercfg",
+   "folder": "2026-12-24-it-2-battery-report",
+   "time": "14:30",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-24",
+   "topic": "العمل على ملفات Google Drive بلا إنترنت",
+   "folder": "2026-12-24-it-3-drive-offline",
+   "time": "17:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-24",
+   "topic": "إخفاء محتوى الإشعارات على شاشة القفل",
+   "folder": "2026-12-24-it-4-lockscreen-previews",
+   "time": "19:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-24",
+   "topic": "استرجاع تبويب مغلق Ctrl + Shift + T",
+   "folder": "2026-12-24-it-5-reopen-tab",
+   "time": "23:00",
+   "row": "teal"
   }
  ],
  "stories": [
@@ -911,6 +946,21 @@
    "date": "2026-12-23",
    "time": "20:00",
    "q": "الماوس وگف! شنو أول شي تفحصه؟"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "11:00",
+   "q": "واحد خابرك وگال: نزّل هذا البرنامج حتى أصلّح حاسبتك! شتسوي؟"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "16:00",
+   "q": "النت گطع وملفك بالدرايف! تگدر تشتغل عليه؟"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "20:00",
+   "q": "تلفونك مقفول وإجتك رسالة… تبين كلها على الشاشة؟"
   }
  ],
  "grid": {
@@ -1642,6 +1692,36 @@
     "IT الإضاءة الليلية في ويندوز Night light",
     "sage",
     150
+   ],
+   [
+    "2026-12-24 10:00",
+    "IT المتصل الذي يطلب التحكم بحاسوبك عن بُعد",
+    "charcoal",
+    151
+   ],
+   [
+    "2026-12-24 14:30",
+    "IT تقرير بطارية اللابتوب powercfg",
+    "charcoal",
+    152
+   ],
+   [
+    "2026-12-24 17:00",
+    "IT العمل على ملفات Google Drive بلا إنترنت",
+    "charcoal",
+    153
+   ],
+   [
+    "2026-12-24 19:00",
+    "IT إخفاء محتوى الإشعارات على شاشة القفل",
+    "teal",
+    154
+   ],
+   [
+    "2026-12-24 23:00",
+    "IT استرجاع تبويب مغلق Ctrl + Shift + T",
+    "teal",
+    155
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1668,6 +1748,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 151: rows 145-147 slate (22 Dec 23:00, 23 Dec 10:00, 14:30) and 148-150 sage (23 Dec 17:00, 19:00, 23:00) are COMPLETE. 24 Dec IT1 opens a new row, not sage. Rap reels W61 and W62 (slate) were postponed on 22 Dec: now drafts on 24 Dec 21:00 and 21:30 awaiting new versions and Marwa's approval, so the date may move. They are not counted in feed; when approved they need a third slate post beside them. Check their state in Metricool before planning 24 Dec."
+  "next": "Index 156: rows 151-153 charcoal (24 Dec 10:00, 14:30, 17:00) are COMPLETE; row 154-156 is teal and has 154-155 (24 Dec 19:00, 23:00), so 25 Dec IT1 MUST be teal and completes it; then new rows (not teal). Rap reels W61 and W62 (slate) are still drafts in Metricool on 24 Dec 21:00 and 21:30 (they would fall between 154 and 155): if Marwa approves them, move them (after a completed row, with a third slate post). Not counted in feed."
  }
 }
