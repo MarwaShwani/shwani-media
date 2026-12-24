@@ -674,6 +674,41 @@
    "folder": "2026-12-24-it-5-reopen-tab",
    "time": "23:00",
    "row": "teal"
+  },
+  {
+   "date": "2026-12-25",
+   "topic": "نقطة استعادة النظام في ويندوز",
+   "folder": "2026-12-25-it-1-restore-point",
+   "time": "10:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-25",
+   "topic": "جدولة إرسال البريد في Gmail",
+   "folder": "2026-12-25-it-2-gmail-schedule-send",
+   "time": "14:30",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-25",
+   "topic": "مسح المستندات ضوئياً بكاميرا الهاتف",
+   "folder": "2026-12-25-it-3-phone-scan",
+   "time": "17:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-25",
+   "topic": "تقليل استهلاك باقة الإنترنت في الهاتف",
+   "folder": "2026-12-25-it-4-data-saver",
+   "time": "19:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-25",
+   "topic": "لقطة لجزء من الشاشة Win + Shift + S",
+   "folder": "2026-12-25-it-5-screenshot-snip",
+   "time": "23:00",
+   "row": "slate"
   }
  ],
  "stories": [
@@ -961,6 +996,21 @@
    "date": "2026-12-24",
    "time": "20:00",
    "q": "تلفونك مقفول وإجتك رسالة… تبين كلها على الشاشة؟"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "11:00",
+   "q": "نصّبت برنامج والحاسبة تخبّلت! شتسوي أول شي؟"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "16:00",
+   "q": "تريد تحوّل ورقة إلى ملف مرتب… شتسوي؟"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "20:00",
+   "q": "باقتك خلصت گبل وقتها؟ منو أكلها برأيك؟"
   }
  ],
  "grid": {
@@ -1722,6 +1772,36 @@
     "IT استرجاع تبويب مغلق Ctrl + Shift + T",
     "teal",
     155
+   ],
+   [
+    "2026-12-25 10:00",
+    "IT نقطة استعادة النظام في ويندوز",
+    "teal",
+    156
+   ],
+   [
+    "2026-12-25 14:30",
+    "IT جدولة إرسال البريد في Gmail",
+    "terra",
+    157
+   ],
+   [
+    "2026-12-25 17:00",
+    "IT مسح المستندات ضوئياً بكاميرا الهاتف",
+    "terra",
+    158
+   ],
+   [
+    "2026-12-25 19:00",
+    "IT تقليل استهلاك باقة الإنترنت في الهاتف",
+    "terra",
+    159
+   ],
+   [
+    "2026-12-25 23:00",
+    "IT لقطة لجزء من الشاشة Win + Shift + S",
+    "slate",
+    160
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1748,6 +1828,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 156: rows 151-153 charcoal (24 Dec 10:00, 14:30, 17:00) are COMPLETE; row 154-156 is teal and has 154-155 (24 Dec 19:00, 23:00), so 25 Dec IT1 MUST be teal and completes it; then new rows (not teal). Rap reels W61 and W62 (slate) are still drafts in Metricool on 24 Dec 21:00 and 21:30 (they would fall between 154 and 155): if Marwa approves them, move them (after a completed row, with a third slate post). Not counted in feed."
+  "next": "Index 161: rows 154-156 teal and 157-159 terra (25 Dec 14:30, 17:00, 19:00) are COMPLETE; row 160-162 is slate and has 160 (25 Dec 23:00), so 26 Dec IT1 and IT2 MUST be slate and complete it; then new rows (not slate). Rap reels W61/W62 showed draft=true in Metricool on 24 Dec; not counted in feed."
  }
 }
