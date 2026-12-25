@@ -709,6 +709,41 @@
    "folder": "2026-12-25-it-5-screenshot-snip",
    "time": "23:00",
    "row": "slate"
+  },
+  {
+   "date": "2026-12-26",
+   "topic": "فحص كلمات السر المسرّبة Password Checkup",
+   "folder": "2026-12-26-it-1-password-checkup",
+   "time": "10:00",
+   "row": "slate"
+  },
+  {
+   "date": "2026-12-26",
+   "topic": "البحث الدقيق في Gmail",
+   "folder": "2026-12-26-it-2-gmail-search",
+   "time": "14:30",
+   "row": "slate"
+  },
+  {
+   "date": "2026-12-26",
+   "topic": "معرفة مواصفات الحاسوب",
+   "folder": "2026-12-26-it-3-pc-specs",
+   "time": "17:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-26",
+   "topic": "حفظ أي صفحة أو ملف بصيغة PDF",
+   "folder": "2026-12-26-it-4-save-as-pdf",
+   "time": "19:00",
+   "row": "milky"
+  },
+  {
+   "date": "2026-12-26",
+   "topic": "تقسيم الشاشة بين نافذتين Win + الأسهم",
+   "folder": "2026-12-26-it-5-split-screen",
+   "time": "23:00",
+   "row": "milky"
   }
  ],
  "stories": [
@@ -1011,6 +1046,21 @@
    "date": "2026-12-25",
    "time": "20:00",
    "q": "باقتك خلصت گبل وقتها؟ منو أكلها برأيك؟"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "11:00",
+   "q": "كلمة سرك بگوگل… فحصتها ولو مرة؟"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "16:00",
+   "q": "تدوّر على إيميل قديم… شتسوي؟"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "20:00",
+   "q": "تعرف شگد الرام بحاسبتك؟"
   }
  ],
  "grid": {
@@ -1802,6 +1852,36 @@
     "IT لقطة لجزء من الشاشة Win + Shift + S",
     "slate",
     160
+   ],
+   [
+    "2026-12-26 10:00",
+    "IT فحص كلمات السر المسرّبة Password Checkup",
+    "slate",
+    161
+   ],
+   [
+    "2026-12-26 14:30",
+    "IT البحث الدقيق في Gmail",
+    "slate",
+    162
+   ],
+   [
+    "2026-12-26 17:00",
+    "IT معرفة مواصفات الحاسوب",
+    "milky",
+    163
+   ],
+   [
+    "2026-12-26 19:00",
+    "IT حفظ أي صفحة أو ملف بصيغة PDF",
+    "milky",
+    164
+   ],
+   [
+    "2026-12-26 23:00",
+    "IT تقسيم الشاشة بين نافذتين Win + الأسهم",
+    "milky",
+    165
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1828,6 +1908,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 161: rows 154-156 teal and 157-159 terra (25 Dec 14:30, 17:00, 19:00) are COMPLETE; row 160-162 is slate and has 160 (25 Dec 23:00), so 26 Dec IT1 and IT2 MUST be slate and complete it; then new rows (not slate). Rap reels W61/W62 showed draft=true in Metricool on 24 Dec; not counted in feed."
+  "next": "Index 166: rows 160-162 slate and 163-165 milky (26 Dec) are COMPLETE; 27 Dec starts a new row at 166 (not milky, not slate). Rap reels W61/W62 showed draft=true in Metricool on 24 Dec; not counted in feed."
  }
 }
