@@ -744,6 +744,41 @@
    "folder": "2026-12-26-it-5-split-screen",
    "time": "23:00",
    "row": "milky"
+  },
+  {
+   "date": "2026-12-27",
+   "topic": "حماية ملف Word أو Excel بكلمة سر",
+   "folder": "2026-12-27-it-1-file-password",
+   "time": "10:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-27",
+   "topic": "تغيير البرنامج الافتراضي لفتح الملفات في ويندوز",
+   "folder": "2026-12-27-it-2-default-app",
+   "time": "14:30",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-27",
+   "topic": "فلاتر وتصنيفات Gmail لترتيب البريد",
+   "folder": "2026-12-27-it-3-gmail-filters",
+   "time": "17:00",
+   "row": "terra"
+  },
+  {
+   "date": "2026-12-27",
+   "topic": "مشاركة الواي فاي برمز QR من الهاتف",
+   "folder": "2026-12-27-it-4-wifi-qr",
+   "time": "19:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-27",
+   "topic": "تسجيل الشاشة في ويندوز 11 بأداة Snipping Tool",
+   "folder": "2026-12-27-it-5-screen-record",
+   "time": "23:00",
+   "row": "charcoal"
   }
  ],
  "stories": [
@@ -1061,6 +1096,21 @@
    "date": "2026-12-26",
    "time": "20:00",
    "q": "تعرف شگد الرام بحاسبتك؟"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "11:00",
+   "q": "عندك ملف حساس… حاطّله كلمة سر؟"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "16:00",
+   "q": "ضيفك گال: شنو رمز الواي فاي؟ شتسوي؟"
+  },
+  {
+   "date": "2026-12-27",
+   "time": "20:00",
+   "q": "تريد تشرح لأحد خطوة بالحاسبة… شلون؟"
   }
  ],
  "grid": {
@@ -1882,6 +1932,36 @@
     "IT تقسيم الشاشة بين نافذتين Win + الأسهم",
     "milky",
     165
+   ],
+   [
+    "2026-12-27 10:00",
+    "IT حماية ملف Word أو Excel بكلمة سر",
+    "terra",
+    166
+   ],
+   [
+    "2026-12-27 14:30",
+    "IT تغيير البرنامج الافتراضي لفتح الملفات في ويندوز",
+    "terra",
+    167
+   ],
+   [
+    "2026-12-27 17:00",
+    "IT فلاتر وتصنيفات Gmail لترتيب البريد",
+    "terra",
+    168
+   ],
+   [
+    "2026-12-27 19:00",
+    "IT مشاركة الواي فاي برمز QR من الهاتف",
+    "charcoal",
+    169
+   ],
+   [
+    "2026-12-27 23:00",
+    "IT تسجيل الشاشة في ويندوز 11 بأداة Snipping Tool",
+    "charcoal",
+    170
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1908,6 +1988,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 166: rows 160-162 slate and 163-165 milky (26 Dec) are COMPLETE; 27 Dec starts a new row at 166 (not milky, not slate). Rap reels W61/W62 showed draft=true in Metricool on 24 Dec; not counted in feed."
+  "next": "Index 171: rows 166-168 terra complete (27 Dec 10:00-17:00); 169-170 charcoal (19:00, 23:00), so the first IT post of 28 Dec (10:00) MUST be charcoal to complete 169-171; then new rows not charcoal/terra."
  }
 }
