@@ -779,6 +779,41 @@
    "folder": "2026-12-27-it-5-screen-record",
    "time": "23:00",
    "row": "charcoal"
+  },
+  {
+   "date": "2026-12-28",
+   "topic": "رسالة «تغيّر حسابنا البنكي»: احتيال الفواتير على الشركات",
+   "folder": "2026-12-28-it-1-bank-change-scam",
+   "time": "10:00",
+   "row": "charcoal"
+  },
+  {
+   "date": "2026-12-28",
+   "topic": "المايكروفون لا يعمل في الاجتماع (ويندوز 11)",
+   "folder": "2026-12-28-it-2-microphone",
+   "time": "14:30",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-28",
+   "topic": "حفظ جهات الاتصال في الحساب حتى لا تضيع مع الهاتف",
+   "folder": "2026-12-28-it-3-contacts-backup",
+   "time": "17:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-28",
+   "topic": "توقيع البريد في Gmail",
+   "folder": "2026-12-28-it-4-email-signature",
+   "time": "19:00",
+   "row": "teal"
+  },
+  {
+   "date": "2026-12-28",
+   "topic": "تثبيت صف العناوين في Excel: Freeze Panes",
+   "folder": "2026-12-28-it-5-excel-freeze",
+   "time": "23:00",
+   "row": "sage"
   }
  ],
  "stories": [
@@ -1111,6 +1146,21 @@
    "date": "2026-12-27",
    "time": "20:00",
    "q": "تريد تشرح لأحد خطوة بالحاسبة… شلون؟"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "11:00",
+   "q": "إجتك رسالة: حسابنا البنكي تغيّر، حوّل عالجديد! شتسوي؟"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "16:00",
+   "q": "تحچي بالاجتماع ومحد يسمعك! شنو أول شي تفحصه؟"
+  },
+  {
+   "date": "2026-12-28",
+   "time": "20:00",
+   "q": "إذا ضاع تلفونك هسه… أسماء زبائنك وين محفوظة؟"
   }
  ],
  "grid": {
@@ -1962,6 +2012,36 @@
     "IT تسجيل الشاشة في ويندوز 11 بأداة Snipping Tool",
     "charcoal",
     170
+   ],
+   [
+    "2026-12-28 10:00",
+    "IT رسالة «تغيّر حسابنا البنكي»: احتيال الفواتير على الشركات",
+    "charcoal",
+    171
+   ],
+   [
+    "2026-12-28 14:30",
+    "IT المايكروفون لا يعمل في الاجتماع (ويندوز 11)",
+    "teal",
+    172
+   ],
+   [
+    "2026-12-28 17:00",
+    "IT حفظ جهات الاتصال في الحساب حتى لا تضيع مع الهاتف",
+    "teal",
+    173
+   ],
+   [
+    "2026-12-28 19:00",
+    "IT توقيع البريد في Gmail",
+    "teal",
+    174
+   ],
+   [
+    "2026-12-28 23:00",
+    "IT تثبيت صف العناوين في Excel: Freeze Panes",
+    "sage",
+    175
    ]
   ],
   "rows_1_to_39_note": "Indexes up to 39 were already published and mixed; from 40 on every row is clean (39 is a multiple of 3).",
@@ -1988,6 +2068,6 @@
    "W57 2026-12-19 21:00": "terra",
    "W50 2026-12-16 18:00 (moved)": "slate"
   },
-  "next": "Index 171: rows 166-168 terra complete (27 Dec 10:00-17:00); 169-170 charcoal (19:00, 23:00), so the first IT post of 28 Dec (10:00) MUST be charcoal to complete 169-171; then new rows not charcoal/terra."
+  "next": "Index 176: row 169-171 charcoal complete (28 Dec 10:00); 172-174 teal (14:30-19:00); 175 sage (23:00), so the first TWO IT posts of 29 Dec (10:00, 14:30) MUST be sage to complete 175-177; then a new row not sage/teal/charcoal."
  }
 }
